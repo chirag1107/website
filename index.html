@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spidyy World | Premium Gaming Store</title>
+  
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Welcome to Spidyy World, the ultimate gaming platform. Purchase high-quality PC, PS5, Xbox, and Nintendo Switch games with best prices, instant delivery, and seasonal discounts.">
+  <meta name="keywords" content="gaming, buy games, Steam keys, PS5 games, PC gaming, Xbox, Nintendo Switch, video game store, Spidyy World">
+  <meta name="author" content="Spidyy World Ltd.">
+  
+  <!-- Font Awesome CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Header Navigation -->
+  <header>
+    <div class="container nav-container">
+      <a href="#" class="logo" id="header-logo">
+        <i class="fa-solid fa-spider"></i> Spidyy World
+      </a>
+      
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="#" class="active" id="nav-home">Home</a>
+        <a href="#store" id="nav-store">Store</a>
+        <a href="#about" id="nav-about">About</a>
+        <a href="#support" id="nav-support">Support</a>
+      </nav>
+      
+      <div class="nav-actions">
+        <div class="search-bar-header">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="nav-search-input" placeholder="Search games..." aria-label="Search games">
+        </div>
+        
+        <button class="cart-trigger" id="cart-btn" aria-label="Open shopping cart">
+          <i class="fa-solid fa-shopping-bag"></i>
+          <span class="cart-count" id="cart-badge-count">0</span>
+        </button>
+        
+        <button class="mobile-menu-toggle" id="mobile-toggle" aria-label="Toggle mobile menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="container">
+      <div class="hero-banner" id="hero-showcase">
+        <img src="assets/forza_6_banner.png" alt="Forza Horizon 6 Showcase" class="hero-bg" id="hero-banner-bg">
+        <div class="hero-content">
+          <span class="hero-badge" id="hero-banner-badge">10% OFF</span>
+          <h1 class="hero-title" id="hero-banner-title">Forza Horizon 6</h1>
+          <p class="hero-tagline" id="hero-banner-tagline">Experience the ultimate driving festival across breathtaking landscapes.</p>
+          
+          <div class="hero-meta">
+            <div class="hero-price-container">
+              <span class="hero-price" id="hero-banner-price">$62.99</span>
+              <span class="hero-old-price" id="hero-banner-old-price">$69.99</span>
+            </div>
+            <div class="hero-rating" aria-label="Rating: 4.9 stars">
+              <i class="fa-solid fa-star"></i>
+              <span id="hero-banner-rating">4.9</span>
+            </div>
+          </div>
+          
+          <div class="hero-actions">
+            <button class="btn btn-primary" id="hero-buy-btn">
+              <i class="fa-solid fa-cart-shopping"></i> Buy Now
+            </button>
+            <button class="btn btn-secondary" id="hero-details-btn">
+              <i class="fa-solid fa-circle-info"></i> View Details
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Store Section -->
+  <section class="store-section" id="store">
+    <div class="container">
+      
+      <div class="store-header">
+        <h2 class="store-title">Explore Games</h2>
+        
+        <!-- Category Filters -->
+        <div class="filter-controls" id="genre-filters-container" role="tablist" aria-label="Game genres">
+          <button class="filter-btn active" role="tab" aria-selected="true" data-genre="all">All Games</button>
+          <button class="filter-btn" role="tab" aria-selected="false" data-genre="action">Action</button>
+          <button class="filter-btn" role="tab" aria-selected="false" data-genre="rpg">RPG</button>
+          <button class="filter-btn" role="tab" aria-selected="false" data-genre="shooter">Shooter</button>
+          <button class="filter-btn" role="tab" aria-selected="false" data-genre="simulation">Simulation</button>
+          <button class="filter-btn" role="tab" aria-selected="false" data-genre="adventure">Adventure</button>
+          <button class="filter-btn" role="tab" aria-selected="false" data-genre="indie">Indie</button>
+        </div>
+      </div>
+      
+      <!-- Games Grid -->
+      <div class="games-grid" id="games-grid-container">
+        <!-- Rendered dynamically by JavaScript -->
+      </div>
+      
+    </div>
+  </section>
+
+  <!-- About & Features Section (Optional Info) -->
+  <section id="about" style="padding: 60px 0; border-top: 1px solid var(--border-color); background: rgba(13, 13, 29, 0.2);">
+    <div class="container">
+      <div style="text-align: center; max-width: 600px; margin: 0 auto 48px auto;">
+        <h2 style="font-size: 28px; font-weight: 700; margin-bottom: 12px; color: white;">Why Gamers Choose Spidyy World?</h2>
+        <p style="color: var(--text-muted);">We live and breathe games. Spidyy World is designed by gamers, for gamers, providing speed, design excellence, and best deals.</p>
+      </div>
+      
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 32px;">
+        <div style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 16px; padding: 32px; text-align: center; backdrop-filter: var(--glass-blur);">
+          <div style="font-size: 36px; color: var(--primary); margin-bottom: 16px;"><i class="fa-solid fa-bolt"></i></div>
+          <h3 style="color: white; margin-bottom: 12px; font-size: 18px;">Instant Key Delivery</h3>
+          <p style="font-size: 14px; color: var(--text-muted);">Get your CD keys, download codes, and activations instantly on checkout page and via email.</p>
+        </div>
+        <div style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 16px; padding: 32px; text-align: center; backdrop-filter: var(--glass-blur);">
+          <div style="font-size: 36px; color: var(--secondary); margin-bottom: 16px;"><i class="fa-solid fa-shield-halved"></i></div>
+          <h3 style="color: white; margin-bottom: 12px; font-size: 18px;">Secure Purchases</h3>
+          <p style="font-size: 14px; color: var(--text-muted);">All transactions are fully encrypted. We partner with official game publishers for legit keys.</p>
+        </div>
+        <div style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 16px; padding: 32px; text-align: center; backdrop-filter: var(--glass-blur);">
+          <div style="font-size: 36px; color: var(--accent); margin-bottom: 16px;"><i class="fa-solid fa-headset"></i></div>
+          <h3 style="color: white; margin-bottom: 12px; font-size: 18px;">24/7 Gamer Support</h3>
+          <p style="font-size: 14px; color: var(--text-muted);">Stuck activating a game? Reach out to our discord community or support ticketing desk anytime.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Shopping Cart Drawer -->
+  <div class="cart-backdrop" id="cart-overlay-backdrop"></div>
+  <aside class="cart-drawer" id="shopping-cart-drawer" aria-label="Shopping Cart">
+    <div class="cart-header">
+      <h3 class="cart-title">Your Cart</h3>
+      <button class="cart-close" id="cart-close-btn" aria-label="Close cart"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    
+    <div class="cart-items" id="cart-items-list">
+      <!-- Items dynamically populated -->
+      <div class="cart-empty-message">
+        <i class="fa-solid fa-shopping-cart"></i>
+        <p>Your cart is empty.</p>
+        <button class="btn btn-secondary btn-sm" id="cart-shop-now-btn">Shop Now</button>
+      </div>
+    </div>
+    
+    <div class="cart-footer">
+      <div class="cart-summary-row">
+        <span>Items Total</span>
+        <span id="cart-subtotal-val">$0.00</span>
+      </div>
+      <div class="cart-summary-row">
+        <span>Discount</span>
+        <span id="cart-discount-val" style="color: var(--secondary);">$0.00</span>
+      </div>
+      <div class="cart-total-row">
+        <span>Order Total</span>
+        <span id="cart-total-val">$0.00</span>
+      </div>
+      <button class="btn btn-primary cart-checkout-btn" id="cart-checkout-btn">
+        <i class="fa-solid fa-credit-card"></i> Proceed to Checkout
+      </button>
+    </div>
+  </aside>
+
+  <!-- Detailed Game Modal -->
+  <div class="modal-overlay" id="game-detail-modal">
+    <div class="modal-wrapper">
+      <button class="modal-close" id="modal-close-btn" aria-label="Close detailed view"><i class="fa-solid fa-xmark"></i></button>
+      
+      <div class="modal-banner-container">
+        <img src="" alt="" class="modal-banner" id="modal-game-banner">
+      </div>
+      
+      <div class="modal-body">
+        <div class="modal-grid">
+          
+          <!-- Left Main Area -->
+          <div class="modal-main-content">
+            <h2 class="modal-title" id="modal-game-title">Game Title</h2>
+            <div class="modal-subtitle" id="modal-game-genre">GENRE</div>
+            <p class="modal-description" id="modal-game-desc">Detailed game description goes here.</p>
+            
+            <!-- Screenshot Gallery -->
+            <div class="gallery-section">
+              <h3 class="gallery-title">Screenshots</h3>
+              <div class="modal-gallery" id="modal-game-gallery">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+            
+            <!-- Specifications -->
+            <div class="specs-section">
+              <h3 class="specs-title">System Requirements</h3>
+              <div class="specs-toggle">
+                <button class="specs-tab-btn active" id="specs-tab-min">Minimum</button>
+                <button class="specs-tab-btn" id="specs-tab-rec">Recommended</button>
+              </div>
+              
+              <!-- Minimum Specs -->
+              <div class="specs-content active" id="specs-content-minimum">
+                <div class="spec-item">
+                  <span>OS</span>
+                  <span id="spec-min-os">Windows 10</span>
+                </div>
+                <div class="spec-item">
+                  <span>Processor</span>
+                  <span id="spec-min-cpu">Intel Core i5</span>
+                </div>
+                <div class="spec-item">
+                  <span>Memory</span>
+                  <span id="spec-min-ram">8 GB</span>
+                </div>
+                <div class="spec-item">
+                  <span>Graphics</span>
+                  <span id="spec-min-gpu">NVIDIA GTX 1060</span>
+                </div>
+                <div class="spec-item">
+                  <span>Storage</span>
+                  <span id="spec-min-storage">50 GB</span>
+                </div>
+              </div>
+              
+              <!-- Recommended Specs -->
+              <div class="specs-content" id="specs-content-recommended">
+                <div class="spec-item">
+                  <span>OS</span>
+                  <span id="spec-rec-os">Windows 11</span>
+                </div>
+                <div class="spec-item">
+                  <span>Processor</span>
+                  <span id="spec-rec-cpu">Intel Core i7</span>
+                </div>
+                <div class="spec-item">
+                  <span>Memory</span>
+                  <span id="spec-rec-ram">16 GB</span>
+                </div>
+                <div class="spec-item">
+                  <span>Graphics</span>
+                  <span id="spec-rec-gpu">NVIDIA RTX 3070</span>
+                </div>
+                <div class="spec-item">
+                  <span>Storage</span>
+                  <span id="spec-rec-storage">50 GB SSD</span>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Reviews Section -->
+            <div class="reviews-section">
+              <h3 class="reviews-title">User Reviews</h3>
+              <div class="reviews-list" id="modal-game-reviews">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+            
+          </div>
+          
+          <!-- Right Purchase / Meta Column -->
+          <div class="modal-sidebar">
+            <div class="sidebar-card">
+              <div class="sidebar-price-container">
+                <span class="sidebar-price" id="modal-sidebar-price">$59.99</span>
+                <span class="sidebar-old-price" id="modal-sidebar-old-price">$69.99</span>
+              </div>
+              
+              <div class="sidebar-actions">
+                <button class="btn btn-primary" id="modal-btn-buy">
+                  <i class="fa-solid fa-cart-shopping"></i> Add to Cart
+                </button>
+              </div>
+              
+              <div class="game-meta-list">
+                <div class="meta-row">
+                  <span>Developer</span>
+                  <span id="modal-meta-dev">Studio Name</span>
+                </div>
+                <div class="meta-row">
+                  <span>Release Date</span>
+                  <span id="modal-meta-date">Date</span>
+                </div>
+                <div class="meta-row">
+                  <span>Platforms</span>
+                  <span id="modal-meta-platforms">PC, PS5</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Checkout Modal -->
+  <div class="modal-overlay" id="checkout-modal">
+    <div class="modal-wrapper" style="max-width: 800px;">
+      <button class="modal-close" id="checkout-close-btn" aria-label="Close checkout"><i class="fa-solid fa-xmark"></i></button>
+      
+      <!-- Checkout Form View -->
+      <div class="checkout-modal-body" id="checkout-form-view">
+        <h2 class="modal-title" style="margin-bottom: 24px;"><i class="fa-solid fa-credit-card" style="color: var(--primary);"></i> Secure Checkout</h2>
+        
+        <div class="checkout-grid">
+          
+          <!-- Form Section -->
+          <div>
+            <h3 class="checkout-section-title">Billing & Delivery Details</h3>
+            <form class="checkout-form" id="checkout-form-element" onsubmit="return false;">
+              <div class="form-group">
+                <label for="checkout-name">Full Name</label>
+                <input type="text" class="form-input" id="checkout-name" required placeholder="John Doe">
+              </div>
+              <div class="form-group">
+                <label for="checkout-email">Email Address</label>
+                <input type="email" class="form-input" id="checkout-email" required placeholder="john@example.com">
+              </div>
+              
+              <h3 class="checkout-section-title" style="margin-top: 16px;">Simulated Payment</h3>
+              <div class="form-group">
+                <label for="checkout-card">Card Number</label>
+                <input type="text" class="form-input" id="checkout-card" required placeholder="4111 2222 3333 4444" pattern="[0-9\s]{13,19}">
+              </div>
+              
+              <div class="form-group-row">
+                <div class="form-group">
+                  <label for="checkout-expiry">Expiry Date</label>
+                  <input type="text" class="form-input" id="checkout-expiry" required placeholder="MM/YY">
+                </div>
+                <div class="form-group">
+                  <label for="checkout-cvv">CVV</label>
+                  <input type="password" class="form-input" id="checkout-cvv" required placeholder="***" pattern="[0-9]{3,4}">
+                </div>
+              </div>
+              
+              <button type="submit" class="btn btn-primary" style="margin-top: 16px; width: 100%;" id="checkout-submit-btn">
+                Complete Payment & Get Keys
+              </button>
+            </form>
+          </div>
+          
+          <!-- Order Summary Section -->
+          <div>
+            <h3 class="checkout-section-title">Order Summary</h3>
+            <div class="checkout-summary-card">
+              <div class="checkout-summary-list" id="checkout-summary-items">
+                <!-- Dynamically populated -->
+              </div>
+              
+              <div style="border-top: 1px solid var(--border-color); padding-top: 16px;">
+                <div class="cart-summary-row" style="margin-bottom: 8px;">
+                  <span>Subtotal</span>
+                  <span id="checkout-subtotal-val">$0.00</span>
+                </div>
+                <div class="cart-summary-row" style="margin-bottom: 8px;">
+                  <span>Discount</span>
+                  <span id="checkout-discount-val" style="color: var(--secondary);">$0.00</span>
+                </div>
+                <div class="cart-total-row" style="margin-top: 12px; margin-bottom: 0; padding-top: 12px;">
+                  <span>Total</span>
+                  <span id="checkout-total-val">$0.00</span>
+                </div>
+              </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 24px; color: var(--text-muted); font-size: 12px;">
+              <i class="fa-solid fa-lock" style="color: var(--primary);"></i> SSL Encrypted & Secure
+            </div>
+          </div>
+          
+        </div>
+      </div>
+      
+      <!-- Checkout Success View -->
+      <div class="checkout-success-view" id="checkout-success-view">
+        <div class="success-icon">
+          <i class="fa-solid fa-check"></i>
+        </div>
+        <h3 class="success-title">Order Complete!</h3>
+        <p class="success-message">Thank you for your order, <strong id="success-buyer-name">Gamer</strong>! Your game keys have been generated and sent to <span id="success-buyer-email">your email</span>.</p>
+        
+        <div style="background: rgba(0, 240, 255, 0.03); border: 1px solid var(--border-color); border-radius: 12px; padding: 24px; width: 100%; max-width: 450px; margin: 0 auto 32px auto; text-align: left;">
+          <h4 style="color: white; font-size: 15px; margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.05em; border-bottom: 1px solid var(--border-color); padding-bottom: 6px;">Your Game Activation Keys</h4>
+          <ul id="success-keys-list" style="list-style: none; display: flex; flex-direction: column; gap: 12px; font-family: monospace; font-size: 14px; color: var(--primary);">
+            <!-- Generated codes -->
+          </ul>
+        </div>
+        
+        <button class="btn btn-primary" id="success-continue-btn">Continue Shopping</button>
+      </div>
+      
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toast-notification-container"></div>
+
+  <!-- Footer Section -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#" class="logo" style="margin-bottom: 16px;">
+            <i class="fa-solid fa-spider"></i> Spidyy World
+          </a>
+          <p class="footer-brand-text">Premium game activation keys store. Powered by gamers, dedicated to serving top-tier digital keys worldwide.</p>
+          <div class="social-links">
+            <a href="#" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="#" aria-label="Discord"><i class="fa-brands fa-discord"></i></a>
+            <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          </div>
+        </div>
+        
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="#store">Store Catalog</a></li>
+            <li><a href="#store">Featured Games</a></li>
+            <li><a href="#store">Special Offers</a></li>
+            <li><a href="#store">New Releases</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-col">
+          <h4>Support</h4>
+          <ul>
+            <li><a href="#">Contact Us</a></li>
+            <li><a href="#">Refund Policy</a></li>
+            <li><a href="#">FAQ & Help Center</a></li>
+            <li><a href="#">Community Forum</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-col">
+          <h4>legal</h4>
+          <ul>
+            <li><a href="#">Terms of Service</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Cookies Settings</a></li>
+            <li><a href="#">End User Agreement</a></li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <p>&copy; 2026 Spidyy World. All rights reserved.</p>
+        <div class="footer-bottom-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Use</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- App Main Code -->
+  <script type="module" src="app.js"></script>
+</body>
+</html>

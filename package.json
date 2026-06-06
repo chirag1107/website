@@ -1,0 +1,19 @@
+{
+  "name": "spidyy-world",
+  "version": "1.0.0",
+  "description": "Spidyy World - Premium Video Game Selling Website",
+  "main": "index.html",
+  "scripts": {
+    "dev": "http-server -p 3000 -c-1"
+  },
+  "keywords": [
+    "gaming",
+    "ecommerce",
+    "vanilla-js"
+  ],
+  "author": "Spidyy World",
+  "license": "ISC",
+  "devDependencies": {
+    "http-server": "^14.1.1"
+  }
+}
