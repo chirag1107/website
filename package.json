@@ -1,8 +1,9 @@
 {
-  "name": "spidyy-world",
+  "name": "vexora-gaming",
   "version": "1.0.0",
-  "description": "Spidyy World - Premium Video Game Selling Website",
+  "description": "Vexora - Premium Video Game Store",
   "main": "index.html",
+  "type": "module",
   "scripts": {
     "dev": "http-server -p 3000 -c-1"
   },
@@ -11,7 +12,7 @@
     "ecommerce",
     "vanilla-js"
   ],
-  "author": "Spidyy World",
+  "author": "Vexora",
   "license": "ISC",
   "devDependencies": {
     "http-server": "^14.1.1"

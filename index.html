@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Spidyy World | Premium Gaming Store</title>
+  <title>Vexora | Premium Gaming Store</title>
   
   <!-- SEO Meta Tags -->
-  <meta name="description" content="Welcome to Spidyy World, the ultimate gaming platform. Purchase high-quality PC, PS5, Xbox, and Nintendo Switch games with best prices, instant delivery, and seasonal discounts.">
-  <meta name="keywords" content="gaming, buy games, Steam keys, PS5 games, PC gaming, Xbox, Nintendo Switch, video game store, Spidyy World">
-  <meta name="author" content="Spidyy World Ltd.">
+  <meta name="description" content="Welcome to Vexora, the ultimate gaming platform. Purchase high-quality PC, PS5, Xbox, and Nintendo Switch games with best prices, instant delivery, and seasonal discounts.">
+  <meta name="keywords" content="gaming, buy games, Steam keys, PS5 games, PC gaming, Xbox, Nintendo Switch, video game store, Vexora">
+  <meta name="author" content="Vexora Gaming Ltd.">
   
   <!-- Font Awesome CDN -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -19,34 +19,81 @@
 <body>
 
   <!-- Header Navigation -->
-  <header>
+  <header class="cyber-header" id="main-header">
+    <div class="header-ambient-glow"></div>
     <div class="container nav-container">
+      
+      <!-- Brand Logo -->
       <a href="#" class="logo" id="header-logo">
-        <i class="fa-solid fa-spider"></i> Spidyy World
+        <span class="logo-icon-box">
+          <i class="fa-solid fa-gamepad"></i>
+        </span>
+        <span class="logo-brand">VEX<span class="logo-brand-accent">ORA</span></span>
       </a>
       
-      <nav class="nav-links" aria-label="Main Navigation">
-        <a href="#" class="active" id="nav-home">Home</a>
-        <a href="#store" id="nav-store">Store</a>
-        <a href="#about" id="nav-about">About</a>
-        <a href="#support" id="nav-support">Support</a>
+      <!-- Navigation Links Dock -->
+      <nav class="nav-dock" aria-label="Main Navigation">
+        <ul class="nav-links">
+          <li>
+            <a href="#" class="nav-item active" id="nav-home">
+              <i class="fa-solid fa-house"></i>
+              <span>Home</span>
+            </a>
+          </li>
+          <li>
+            <a href="#store" class="nav-item" id="nav-store">
+              <i class="fa-solid fa-gamepad"></i>
+              <span>Store</span>
+              <span class="nav-badge-live">110+</span>
+            </a>
+          </li>
+          <li>
+            <a href="#about" class="nav-item" id="nav-about">
+              <i class="fa-solid fa-shield-halved"></i>
+              <span>Features</span>
+            </a>
+          </li>
+          <li>
+            <a href="#support" class="nav-item" id="nav-support">
+              <i class="fa-solid fa-headset"></i>
+              <span>Support</span>
+            </a>
+          </li>
+        </ul>
       </nav>
       
+      <!-- Action Controls -->
       <div class="nav-actions">
+        <!-- Search Input -->
         <div class="search-bar-header">
-          <i class="fa-solid fa-magnifying-glass"></i>
-          <input type="text" id="nav-search-input" placeholder="Search games..." aria-label="Search games">
+          <i class="fa-solid fa-magnifying-glass search-icon"></i>
+          <input type="text" id="nav-search-input" placeholder="Search 110+ games..." aria-label="Search games">
+          <span class="search-shortcut" title="Press '/' to search">/</span>
         </div>
         
-        <button class="cart-trigger" id="cart-btn" aria-label="Open shopping cart">
-          <i class="fa-solid fa-shopping-bag"></i>
-          <span class="cart-count" id="cart-badge-count">0</span>
+        <!-- Quick Deals Filter Trigger -->
+        <a href="#store" class="nav-deals-btn" id="nav-deals-link" title="View special discounts">
+          <i class="fa-solid fa-bolt-lightning"></i>
+          <span class="deals-text">Deals</span>
+        </a>
+        
+        <!-- Cart Trigger -->
+        <button class="cart-trigger-btn" id="cart-btn" aria-label="Open shopping cart">
+          <div class="cart-icon-wrapper">
+            <i class="fa-solid fa-bag-shopping"></i>
+            <span class="cart-count" id="cart-badge-count">0</span>
+          </div>
+          <span class="cart-text">Cart</span>
         </button>
         
+        <!-- Mobile Menu Hamburger -->
         <button class="mobile-menu-toggle" id="mobile-toggle" aria-label="Toggle mobile menu">
-          <i class="fa-solid fa-bars"></i>
+          <span></span>
+          <span></span>
+          <span></span>
         </button>
       </div>
+      
     </div>
   </header>
 
@@ -89,23 +136,60 @@
     <div class="container">
       
       <div class="store-header">
-        <h2 class="store-title">Explore Games</h2>
+        <div>
+          <h2 class="store-title">Explore Games</h2>
+          <p class="store-subtitle">Browse over 100+ blockbuster titles, indie hits, and award-winning adventures</p>
+        </div>
         
         <!-- Category Filters -->
         <div class="filter-controls" id="genre-filters-container" role="tablist" aria-label="Game genres">
-          <button class="filter-btn active" role="tab" aria-selected="true" data-genre="all">All Games</button>
-          <button class="filter-btn" role="tab" aria-selected="false" data-genre="action">Action</button>
-          <button class="filter-btn" role="tab" aria-selected="false" data-genre="rpg">RPG</button>
-          <button class="filter-btn" role="tab" aria-selected="false" data-genre="shooter">Shooter</button>
-          <button class="filter-btn" role="tab" aria-selected="false" data-genre="simulation">Simulation</button>
-          <button class="filter-btn" role="tab" aria-selected="false" data-genre="adventure">Adventure</button>
-          <button class="filter-btn" role="tab" aria-selected="false" data-genre="indie">Indie</button>
+          <button class="filter-btn active" role="tab" aria-selected="true" data-genre="all"><i class="fa-solid fa-gamepad"></i> All Games</button>
+          <button class="filter-btn" role="tab" aria-selected="false" data-genre="action"><i class="fa-solid fa-burst"></i> Action</button>
+          <button class="filter-btn" role="tab" aria-selected="false" data-genre="rpg"><i class="fa-solid fa-dragon"></i> RPG</button>
+          <button class="filter-btn" role="tab" aria-selected="false" data-genre="shooter"><i class="fa-solid fa-crosshairs"></i> Shooter</button>
+          <button class="filter-btn" role="tab" aria-selected="false" data-genre="strategy"><i class="fa-solid fa-chess-knight"></i> Strategy</button>
+          <button class="filter-btn" role="tab" aria-selected="false" data-genre="simulation"><i class="fa-solid fa-vr-cardboard"></i> Simulation</button>
+          <button class="filter-btn" role="tab" aria-selected="false" data-genre="racing"><i class="fa-solid fa-flag-checkered"></i> Racing</button>
+          <button class="filter-btn" role="tab" aria-selected="false" data-genre="sports"><i class="fa-solid fa-futbol"></i> Sports</button>
+          <button class="filter-btn" role="tab" aria-selected="false" data-genre="horror"><i class="fa-solid fa-ghost"></i> Horror</button>
+          <button class="filter-btn" role="tab" aria-selected="false" data-genre="adventure"><i class="fa-solid fa-compass"></i> Adventure</button>
+          <button class="filter-btn" role="tab" aria-selected="false" data-genre="indie"><i class="fa-solid fa-wand-magic-sparkles"></i> Indie</button>
         </div>
       </div>
       
+      <!-- Store Toolbar: Status & Sort Controls -->
+      <div class="store-toolbar">
+        <div class="catalog-status" id="catalog-status-count">
+          Showing <span id="showing-count">24</span> of <span id="total-count">110</span> Games
+        </div>
+        <div class="sort-wrapper">
+          <label for="catalog-sort-select" class="sort-label">
+            <i class="fa-solid fa-arrow-down-short-wide"></i> Sort:
+          </label>
+          <select id="catalog-sort-select" class="catalog-sort-select" aria-label="Sort games">
+            <option value="featured">Featured / Popular</option>
+            <option value="rating-desc">Highest Rated (★)</option>
+            <option value="discount-desc">Biggest Discount (%)</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="title-asc">Title: A to Z</option>
+          </select>
+        </div>
+      </div>
+
       <!-- Games Grid -->
       <div class="games-grid" id="games-grid-container">
         <!-- Rendered dynamically by JavaScript -->
+      </div>
+      
+      <!-- Load More / Pagination Controls -->
+      <div class="load-more-container" id="load-more-container">
+        <button class="btn btn-secondary load-more-btn" id="load-more-btn">
+          <i class="fa-solid fa-layer-group"></i> Load More Games (<span id="load-more-remaining">86</span>)
+        </button>
+        <button class="btn btn-outline load-all-btn" id="load-all-btn">
+          <i class="fa-solid fa-expand"></i> Show All
+        </button>
       </div>
       
     </div>
@@ -115,8 +199,8 @@
   <section id="about" style="padding: 60px 0; border-top: 1px solid var(--border-color); background: rgba(13, 13, 29, 0.2);">
     <div class="container">
       <div style="text-align: center; max-width: 600px; margin: 0 auto 48px auto;">
-        <h2 style="font-size: 28px; font-weight: 700; margin-bottom: 12px; color: white;">Why Gamers Choose Spidyy World?</h2>
-        <p style="color: var(--text-muted);">We live and breathe games. Spidyy World is designed by gamers, for gamers, providing speed, design excellence, and best deals.</p>
+        <h2 style="font-size: 28px; font-weight: 700; margin-bottom: 12px; color: white;">Why Gamers Choose Vexora?</h2>
+        <p style="color: var(--text-muted);">We live and breathe games. Vexora is designed by gamers, for gamers, providing speed, design excellence, and best deals.</p>
       </div>
       
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 32px;">
@@ -413,9 +497,12 @@
       <div class="footer-grid">
         <div class="footer-brand">
           <a href="#" class="logo" style="margin-bottom: 16px;">
-            <i class="fa-solid fa-spider"></i> Spidyy World
+            <span class="logo-icon-box" style="width: 34px; height: 34px; font-size: 16px;">
+              <i class="fa-solid fa-gamepad"></i>
+            </span>
+            <span class="logo-brand" style="font-size: 20px;">VEX<span class="logo-brand-accent">ORA</span></span>
           </a>
-          <p class="footer-brand-text">Premium game activation keys store. Powered by gamers, dedicated to serving top-tier digital keys worldwide.</p>
+          <p class="footer-brand-text">Premium digital video game activation store. Powered by gamers, providing instant delivery, 110+ top titles, and best seasonal discounts worldwide.</p>
           <div class="social-links">
             <a href="#" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
             <a href="#" aria-label="Discord"><i class="fa-brands fa-discord"></i></a>
@@ -456,7 +543,7 @@
       </div>
       
       <div class="footer-bottom">
-        <p>&copy; 2026 Spidyy World. All rights reserved.</p>
+        <p>&copy; 2026 Vexora. All rights reserved.</p>
         <div class="footer-bottom-links">
           <a href="#">Privacy Policy</a>
           <a href="#">Terms of Use</a>

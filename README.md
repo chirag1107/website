@@ -1,36 +1,16 @@
-# 🚀 Personal Portfolio Website
+# Vexora - Premium Video Game Store
 
-[![Deployed on Vercel](https://img.shields.io/badge/Deployed%20on-Vercel-black?style=for-the-badge&logo=vercel)](https://vercel.com)
-[![Code style: standard](https://img.shields.io/badge/code%20style-standard-brightgreen.svg?style=for-the-badge)](https://github.com/standard/standard)
-
-Welcome to the repository for my personal portfolio website. This project serves as a central hub for my professional identity, showcasing my development projects, technical skills, and background in Artificial Intelligence and Machine Learning. 
-
----
+Vexora is a next-generation video game selling platform featuring over 110+ blockbuster titles, indie masterworks, and real-time key delivery across PC, PS5, Xbox, and Nintendo Switch.
 
 ## ✨ Features
+- **110+ Popular Games Library**: Verified Steam CDN artwork, accurate system specifications, gamer reviews, and platform filters.
+- **Ultra-Modern Cyberpunk Navbar**: Ambient glow, interactive dock navigation, instant search with `/` keyboard shortcut, deals button, and quick cart access.
+- **Dynamic Store Controls**: Filter by 11 genres, sort by rating, price, discount, or title, with smooth Load More pagination.
+- **Cart & Instant Key Checkout**: Interactive slide-out cart drawer, automatic discount calculations, and license code generator.
 
-- **Project Showcase:** Detailed highlights of my full-stack work, including ECO-AI, SpendSmart AI, and custom REST APIs.
-- **Responsive Architecture:** Fully optimized for both desktop and mobile viewing, built with Progressive Web App (PWA) principles in mind.
-- **Modern UI/UX:** Clean, intuitive navigation designed to present complex technical information clearly.
-- **Fast Performance:** Optimized rendering and lightweight assets for rapid loading speeds.
-
----
-
-## 🛠️ Tech Stack
-
-This website leverages modern web technologies to ensure scalability and performance:
-
-- **Frontend:** React, HTML5, CSS3, JavaScript (ES6+)
-- **Backend Environment:** Node.js, MongoDB (for integrated full-stack features)
-- **Development Tools:** GitHub Codespaces
-- **Hosting & Deployment:** Vercel
-
----
-
-## 🚀 Local Installation & Setup
-
-To run this project locally on your machine, follow these steps:
-
-1. **Clone the repository:**
-   ```bash
-   git clone [https://github.com/chirag1107/website.git](https://github.com/chirag1107/website.git)
+## 🚀 Getting Started
+```bash
+npm install
+npm run dev
+```
+Open [http://localhost:3000](http://localhost:3000) to view the website.

@@ -5,8 +5,14 @@ const state = {
   cart: [], // items: { gameId, quantity }
   activeGenre: 'all',
   searchQuery: '',
+  sortBy: 'featured',
+  visibleCount: 24,
+  pageSize: 24,
   currentDetailedGame: null
 };
+
+// Fallback image in case an external CDN is unavailable
+const FALLBACK_COVER = 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&q=80&w=800';
 
 // DOM Elements
 const dom = {
@@ -28,9 +34,16 @@ const dom = {
   heroBuyBtn: document.getElementById('hero-buy-btn'),
   heroDetailsBtn: document.getElementById('hero-details-btn'),
   
-  // Catalog / Filter
+  // Catalog / Filter / Toolbar
   genreFiltersContainer: document.getElementById('genre-filters-container'),
   gamesGridContainer: document.getElementById('games-grid-container'),
+  catalogSortSelect: document.getElementById('catalog-sort-select'),
+  showingCountEl: document.getElementById('showing-count'),
+  totalCountEl: document.getElementById('total-count'),
+  loadMoreContainer: document.getElementById('load-more-container'),
+  loadMoreBtn: document.getElementById('load-more-btn'),
+  loadMoreRemaining: document.getElementById('load-more-remaining'),
+  loadAllBtn: document.getElementById('load-all-btn'),
   
   // Cart Drawer
   shoppingCartDrawer: document.getElementById('shopping-cart-drawer'),
@@ -108,38 +121,111 @@ document.addEventListener('DOMContentLoaded', () => {
 // Event Listeners Configuration
 function setupEventListeners() {
   // Mobile menu toggle
-  dom.mobileToggle.addEventListener('click', () => {
-    dom.navLinks.classList.toggle('active');
+  const navDock = document.querySelector('.nav-dock');
+  if (dom.mobileToggle && navDock) {
+    dom.mobileToggle.addEventListener('click', () => {
+      dom.mobileToggle.classList.toggle('active');
+      navDock.classList.toggle('active');
+    });
+  }
+
+  // Navigation Links Active State & Smooth Scroll
+  document.querySelectorAll('.nav-item').forEach(item => {
+    item.addEventListener('click', () => {
+      document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+      item.classList.add('active');
+      if (navDock && navDock.classList.contains('active')) {
+        navDock.classList.remove('active');
+        if (dom.mobileToggle) dom.mobileToggle.classList.remove('active');
+      }
+    });
+  });
+
+  // Deals Navbar Pill Link
+  const dealsLink = document.getElementById('nav-deals-link');
+  if (dealsLink) {
+    dealsLink.addEventListener('click', (e) => {
+      e.preventDefault();
+      state.sortBy = 'discount-desc';
+      if (dom.catalogSortSelect) dom.catalogSortSelect.value = 'discount-desc';
+      renderCatalog();
+      const storeSection = document.getElementById('store');
+      if (storeSection) {
+        storeSection.scrollIntoView({ behavior: 'smooth' });
+      }
+      showToast("Filtered by biggest game discounts!");
+    });
+  }
+
+  // Global Keyboard Shortcut: '/' focuses search
+  document.addEventListener('keydown', (e) => {
+    if (e.key === '/' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+      e.preventDefault();
+      if (dom.navSearchInput) {
+        dom.navSearchInput.focus();
+        dom.navSearchInput.select();
+      }
+    }
   });
 
   // Search Filter
-  dom.navSearchInput.addEventListener('input', (e) => {
-    state.searchQuery = e.target.value.toLowerCase().trim();
-    renderCatalog();
-  });
+  if (dom.navSearchInput) {
+    dom.navSearchInput.addEventListener('input', (e) => {
+      state.searchQuery = e.target.value.toLowerCase().trim();
+      state.visibleCount = state.pageSize;
+      renderCatalog();
+    });
+  }
 
   // Genre Filters Tab list
-  dom.genreFiltersContainer.addEventListener('click', (e) => {
-    const targetButton = e.target.closest('.filter-btn');
-    if (!targetButton) return;
-    
-    // Set active button
-    dom.genreFiltersContainer.querySelectorAll('.filter-btn').forEach(btn => {
-      btn.classList.remove('active');
-      btn.setAttribute('aria-selected', 'false');
+  if (dom.genreFiltersContainer) {
+    dom.genreFiltersContainer.addEventListener('click', (e) => {
+      const targetButton = e.target.closest('.filter-btn');
+      if (!targetButton) return;
+      
+      // Set active button
+      dom.genreFiltersContainer.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.classList.remove('active');
+        btn.setAttribute('aria-selected', 'false');
+      });
+      targetButton.classList.add('active');
+      targetButton.setAttribute('aria-selected', 'true');
+      
+      // Update State & Render
+      state.activeGenre = targetButton.dataset.genre;
+      state.visibleCount = state.pageSize;
+      renderCatalog();
     });
-    targetButton.classList.add('active');
-    targetButton.setAttribute('aria-selected', 'true');
-    
-    // Update State & Render
-    state.activeGenre = targetButton.dataset.genre;
-    renderCatalog();
-  });
+  }
+
+  // Sort Selection
+  if (dom.catalogSortSelect) {
+    dom.catalogSortSelect.addEventListener('change', (e) => {
+      state.sortBy = e.target.value;
+      renderCatalog();
+    });
+  }
+
+  // Load More Button
+  if (dom.loadMoreBtn) {
+    dom.loadMoreBtn.addEventListener('click', () => {
+      state.visibleCount += state.pageSize;
+      renderCatalog();
+    });
+  }
+
+  // Load All Button
+  if (dom.loadAllBtn) {
+    dom.loadAllBtn.addEventListener('click', () => {
+      state.visibleCount = 99999;
+      renderCatalog();
+    });
+  }
 
   // Cart Drawer open/close
-  dom.cartBtn.addEventListener('click', openCartDrawer);
-  dom.cartCloseBtn.addEventListener('click', closeCartDrawer);
-  dom.cartOverlayBackdrop.addEventListener('click', closeCartDrawer);
+  if (dom.cartBtn) dom.cartBtn.addEventListener('click', openCartDrawer);
+  if (dom.cartCloseBtn) dom.cartCloseBtn.addEventListener('click', closeCartDrawer);
+  if (dom.cartOverlayBackdrop) dom.cartOverlayBackdrop.addEventListener('click', closeCartDrawer);
   
   if (dom.cartShopNowBtn) {
     dom.cartShopNowBtn.addEventListener('click', () => {
@@ -149,64 +235,77 @@ function setupEventListeners() {
   }
 
   // Checkout Modal triggers
-  dom.cartCheckoutBtn.addEventListener('click', openCheckoutModal);
-  dom.checkoutCloseBtn.addEventListener('click', closeCheckoutModal);
+  if (dom.cartCheckoutBtn) dom.cartCheckoutBtn.addEventListener('click', openCheckoutModal);
+  if (dom.checkoutCloseBtn) dom.checkoutCloseBtn.addEventListener('click', closeCheckoutModal);
   
   // Checkout Form Submission
-  dom.checkoutFormElement.addEventListener('submit', (e) => {
-    e.preventDefault();
-    processCheckout();
-  });
+  if (dom.checkoutFormElement) {
+    dom.checkoutFormElement.addEventListener('submit', (e) => {
+      e.preventDefault();
+      processCheckout();
+    });
+  }
 
-  dom.successContinueBtn.addEventListener('click', () => {
-    closeCheckoutModal();
-    window.location.hash = '#store';
-  });
+  if (dom.successContinueBtn) {
+    dom.successContinueBtn.addEventListener('click', () => {
+      closeCheckoutModal();
+      window.location.hash = '#store';
+    });
+  }
 
   // Game Details Modal controls
-  dom.modalCloseBtn.addEventListener('click', closeGameDetailModal);
+  if (dom.modalCloseBtn) dom.modalCloseBtn.addEventListener('click', closeGameDetailModal);
   
   // Click overlay to close details
-  dom.gameDetailModal.addEventListener('click', (e) => {
-    if (e.target === dom.gameDetailModal) {
-      closeGameDetailModal();
-    }
-  });
+  if (dom.gameDetailModal) {
+    dom.gameDetailModal.addEventListener('click', (e) => {
+      if (e.target === dom.gameDetailModal) {
+        closeGameDetailModal();
+      }
+    });
+  }
 
   // Specs Tabs Switching
-  dom.specsTabMin.addEventListener('click', () => {
-    dom.specsTabMin.classList.add('active');
-    dom.specsTabRec.classList.remove('active');
-    dom.specsContentMinimum.classList.add('active');
-    dom.specsContentRecommended.classList.remove('active');
-  });
+  if (dom.specsTabMin && dom.specsTabRec) {
+    dom.specsTabMin.addEventListener('click', () => {
+      dom.specsTabMin.classList.add('active');
+      dom.specsTabRec.classList.remove('active');
+      dom.specsContentMinimum.classList.add('active');
+      dom.specsContentRecommended.classList.remove('active');
+    });
 
-  dom.specsTabRec.addEventListener('click', () => {
-    dom.specsTabRec.classList.add('active');
-    dom.specsTabMin.classList.remove('active');
-    dom.specsContentRecommended.classList.add('active');
-    dom.specsContentMinimum.classList.remove('active');
-  });
+    dom.specsTabRec.addEventListener('click', () => {
+      dom.specsTabRec.classList.add('active');
+      dom.specsTabMin.classList.remove('active');
+      dom.specsContentRecommended.classList.add('active');
+      dom.specsContentMinimum.classList.remove('active');
+    });
+  }
 
   // Hero Showcase actions
-  const featuredGame = gamesData[0]; // Forza Horizon 6 (featured game)
-  dom.heroBuyBtn.addEventListener('click', () => {
-    addToCart(featuredGame.id);
-  });
-  dom.heroDetailsBtn.addEventListener('click', () => {
-    openGameDetailModal(featuredGame);
-  });
+  const featuredGame = gamesData[0];
+  if (dom.heroBuyBtn && featuredGame) {
+    dom.heroBuyBtn.addEventListener('click', () => {
+      addToCart(featuredGame.id);
+    });
+  }
+  if (dom.heroDetailsBtn && featuredGame) {
+    dom.heroDetailsBtn.addEventListener('click', () => {
+      openGameDetailModal(featuredGame);
+    });
+  }
 }
 
 // ----------------------------------------------------
 // HERO SHOWCASE LOADER
 // ----------------------------------------------------
 function loadHeroGame() {
-  const featuredGame = gamesData[0];
+  const featuredGame = gamesData[0]; // Black Myth: Wukong or Forza Horizon
   if (!featuredGame) return;
   
   dom.heroBannerBg.src = featuredGame.heroImage;
   dom.heroBannerBg.alt = `${featuredGame.title} banner`;
+  dom.heroBannerBg.onerror = () => { dom.heroBannerBg.src = FALLBACK_COVER; };
   dom.heroBannerTitle.textContent = featuredGame.title;
   dom.heroBannerTagline.textContent = featuredGame.tagline;
   
@@ -226,31 +325,84 @@ function loadHeroGame() {
 }
 
 // ----------------------------------------------------
-// CATALOG RENDER & FILTER
+// CATALOG FILTERING & SORTING HELPER
+// ----------------------------------------------------
+function getFilteredAndSortedGames() {
+  const filtered = gamesData.filter(game => {
+    const matchesGenre = state.activeGenre === 'all' || game.genre.toLowerCase() === state.activeGenre.toLowerCase();
+    const q = state.searchQuery.toLowerCase();
+    const matchesSearch = !q ||
+      game.title.toLowerCase().includes(q) ||
+      game.genre.toLowerCase().includes(q) ||
+      game.developer.toLowerCase().includes(q) ||
+      (game.platforms && game.platforms.some(p => p.toLowerCase().includes(q)));
+    return matchesGenre && matchesSearch;
+  });
+
+  const sorted = [...filtered];
+
+  switch (state.sortBy) {
+    case 'rating-desc':
+      sorted.sort((a, b) => b.rating - a.rating);
+      break;
+    case 'discount-desc':
+      sorted.sort((a, b) => b.discount - a.discount);
+      break;
+    case 'price-asc':
+      sorted.sort((a, b) => {
+        const pA = a.discount > 0 ? a.price * (1 - a.discount / 100) : a.price;
+        const pB = b.discount > 0 ? b.price * (1 - b.discount / 100) : b.price;
+        return pA - pB;
+      });
+      break;
+    case 'price-desc':
+      sorted.sort((a, b) => {
+        const pA = a.discount > 0 ? a.price * (1 - a.discount / 100) : a.price;
+        const pB = b.discount > 0 ? b.price * (1 - b.discount / 100) : b.price;
+        return pB - pA;
+      });
+      break;
+    case 'title-asc':
+      sorted.sort((a, b) => a.title.localeCompare(b.title));
+      break;
+    default:
+      // Keep natural order (Featured)
+      break;
+  }
+
+  return sorted;
+}
+
+// ----------------------------------------------------
+// CATALOG RENDER & PAGINATION
 // ----------------------------------------------------
 function renderCatalog() {
   dom.gamesGridContainer.innerHTML = '';
   
-  // Filter games based on genre and search keyword
-  const filteredGames = gamesData.filter(game => {
-    const matchesGenre = state.activeGenre === 'all' || game.genre.toLowerCase() === state.activeGenre;
-    const matchesSearch = game.title.toLowerCase().includes(state.searchQuery) ||
-                          game.genre.toLowerCase().includes(state.searchQuery) ||
-                          game.developer.toLowerCase().includes(state.searchQuery);
-    return matchesGenre && matchesSearch;
-  });
+  const allFilteredGames = getFilteredAndSortedGames();
+  const totalCount = allFilteredGames.length;
+  const visibleGames = allFilteredGames.slice(0, state.visibleCount);
+  const currentShown = visibleGames.length;
 
-  if (filteredGames.length === 0) {
+  // Update Status & Counter
+  if (dom.showingCountEl) dom.showingCountEl.textContent = currentShown;
+  if (dom.totalCountEl) dom.totalCountEl.textContent = totalCount;
+
+  // Empty State
+  if (totalCount === 0) {
     dom.gamesGridContainer.innerHTML = `
       <div style="grid-column: 1 / -1; text-align: center; padding: 60px 20px; color: var(--text-muted);">
-        <i class="fa-solid fa-gamepad" style="font-size: 48px; margin-bottom: 16px; opacity: 0.2;"></i>
-        <p>No games found matching your criteria. Try another filter or search term!</p>
+        <i class="fa-solid fa-gamepad" style="font-size: 48px; margin-bottom: 16px; opacity: 0.25;"></i>
+        <h3 style="color: white; margin-bottom: 8px;">No games found</h3>
+        <p>No games match your current filter or search criteria. Try a different keyword or category!</p>
       </div>
     `;
+    if (dom.loadMoreContainer) dom.loadMoreContainer.style.display = 'none';
     return;
   }
 
-  filteredGames.forEach(game => {
+  // Render Game Cards
+  visibleGames.forEach(game => {
     const finalPrice = game.discount > 0 ? game.price * (1 - game.discount / 100) : game.price;
     const card = document.createElement('article');
     card.className = 'game-card';
@@ -258,12 +410,14 @@ function renderCatalog() {
     
     // Build platforms list icons
     let platformIcons = '';
-    game.platforms.forEach(plat => {
-      if (plat.includes('PC')) platformIcons += '<i class="fa-brands fa-windows" title="PC"></i> ';
-      if (plat.includes('PS5')) platformIcons += '<i class="fa-brands fa-playstation" title="PlayStation 5"></i> ';
-      if (plat.includes('Xbox')) platformIcons += '<i class="fa-brands fa-xbox" title="Xbox Series X"></i> ';
-      if (plat.includes('Switch')) platformIcons += '<i class="fa-solid fa-gamepad" title="Nintendo Switch"></i> ';
-    });
+    if (game.platforms) {
+      game.platforms.forEach(plat => {
+        if (plat.includes('PC')) platformIcons += '<i class="fa-brands fa-windows" title="PC"></i> ';
+        if (plat.includes('PS5')) platformIcons += '<i class="fa-brands fa-playstation" title="PlayStation 5"></i> ';
+        if (plat.includes('Xbox')) platformIcons += '<i class="fa-brands fa-xbox" title="Xbox Series X"></i> ';
+        if (plat.includes('Switch')) platformIcons += '<i class="fa-solid fa-gamepad" title="Nintendo Switch"></i> ';
+      });
+    }
 
     card.innerHTML = `
       <div class="game-card-img-container" style="cursor: pointer;">
@@ -279,8 +433,8 @@ function renderCatalog() {
         </div>
         <div class="game-card-footer">
           <div class="game-card-price-container">
-            <span class="game-card-price">$${finalPrice.toFixed(2)}</span>
-            ${game.discount > 0 ? `<span class="game-card-old-price">$${game.price.toFixed(2)}</span>` : ''}
+            <span class="game-card-price">${finalPrice === 0 ? 'Free' : `$${finalPrice.toFixed(2)}`}</span>
+            ${game.discount > 0 && game.price > 0 ? `<span class="game-card-old-price">$${game.price.toFixed(2)}</span>` : ''}
           </div>
           <button class="game-card-btn-add" aria-label="Add ${game.title} to cart">
             <i class="fa-solid fa-plus"></i>
@@ -288,6 +442,12 @@ function renderCatalog() {
         </div>
       </div>
     `;
+
+    // Resilient image error handling
+    const cardImg = card.querySelector('.game-card-img');
+    cardImg.onerror = () => {
+      cardImg.src = FALLBACK_COVER;
+    };
 
     // Hook click actions
     const detailsTriggerElements = card.querySelectorAll('.game-card-img-container, .game-card-title');
@@ -303,6 +463,17 @@ function renderCatalog() {
 
     dom.gamesGridContainer.appendChild(card);
   });
+
+  // Handle Load More Container visibility
+  if (dom.loadMoreContainer) {
+    const remaining = totalCount - currentShown;
+    if (remaining > 0) {
+      dom.loadMoreContainer.style.display = 'flex';
+      if (dom.loadMoreRemaining) dom.loadMoreRemaining.textContent = remaining;
+    } else {
+      dom.loadMoreContainer.style.display = 'none';
+    }
+  }
 }
 
 // ----------------------------------------------------
@@ -323,6 +494,7 @@ function closeCartDrawer() {
 function addToCart(gameId) {
   const existingItem = state.cart.find(item => item.gameId === gameId);
   const game = gamesData.find(g => g.id === gameId);
+  if (!game) return;
   
   if (existingItem) {
     existingItem.quantity += 1;
@@ -337,7 +509,7 @@ function addToCart(gameId) {
 function removeFromCart(gameId) {
   const game = gamesData.find(g => g.id === gameId);
   state.cart = state.cart.filter(item => item.gameId !== gameId);
-  showToast(`Removed "${game.title}" from cart.`, true);
+  showToast(`Removed "${game ? game.title : 'item'}" from cart.`, true);
   updateCartUI();
 }
 
@@ -391,12 +563,13 @@ function updateCartUI() {
       </div>
     `;
     
-    // Add event listener to new button
     const shopNowBtn = dom.cartItemsList.querySelector('#cart-shop-now-btn');
-    shopNowBtn.addEventListener('click', () => {
-      closeCartDrawer();
-      window.location.hash = '#store';
-    });
+    if (shopNowBtn) {
+      shopNowBtn.addEventListener('click', () => {
+        closeCartDrawer();
+        window.location.hash = '#store';
+      });
+    }
 
     dom.cartCheckoutBtn.disabled = true;
     dom.cartCheckoutBtn.style.opacity = '0.5';
@@ -414,10 +587,10 @@ function updateCartUI() {
       const cartItemEl = document.createElement('div');
       cartItemEl.className = 'cart-item';
       cartItemEl.innerHTML = `
-        <img src="${game.cover}" alt="${game.title}" class="cart-item-img">
+        <img src="${game.cover}" alt="${game.title}" class="cart-item-img" onerror="this.src='${FALLBACK_COVER}'">
         <div class="cart-item-details">
           <h4 class="cart-item-title">${game.title}</h4>
-          <div class="cart-item-price">$${finalPrice.toFixed(2)}</div>
+          <div class="cart-item-price">${finalPrice === 0 ? 'Free' : `$${finalPrice.toFixed(2)}`}</div>
           <div class="cart-item-quantity">
             <button class="qty-btn dec-qty" aria-label="Decrease quantity"><i class="fa-solid fa-minus"></i></button>
             <span class="qty-val">${item.quantity}</span>
@@ -449,16 +622,18 @@ function updateCartUI() {
 function openGameDetailModal(game) {
   state.currentDetailedGame = game;
 
-  dom.modalGameBanner.src = game.heroImage;
+  dom.modalGameBanner.src = game.heroImage || game.cover;
   dom.modalGameBanner.alt = `${game.title} image`;
+  dom.modalGameBanner.onerror = () => { dom.modalGameBanner.src = FALLBACK_COVER; };
+
   dom.modalGameTitle.textContent = game.title;
   dom.modalGameGenre.textContent = game.genre;
   dom.modalGameDesc.textContent = game.description;
 
   // Sidebar details
   const finalPrice = game.discount > 0 ? game.price * (1 - game.discount / 100) : game.price;
-  dom.modalSidebarPrice.textContent = `$${finalPrice.toFixed(2)}`;
-  if (game.discount > 0) {
+  dom.modalSidebarPrice.textContent = finalPrice === 0 ? 'Free' : `$${finalPrice.toFixed(2)}`;
+  if (game.discount > 0 && game.price > 0) {
     dom.modalSidebarOldPrice.textContent = `$${game.price.toFixed(2)}`;
     dom.modalSidebarOldPrice.style.display = 'inline';
   } else {
@@ -467,20 +642,24 @@ function openGameDetailModal(game) {
 
   dom.modalMetaDev.textContent = game.developer;
   dom.modalMetaDate.textContent = game.releaseDate;
-  dom.modalMetaPlatforms.textContent = game.platforms.join(', ');
+  dom.modalMetaPlatforms.textContent = game.platforms ? game.platforms.join(', ') : 'PC';
 
   // Spec Sheets Data
-  dom.specMinOs.textContent = game.specs.minimum.os;
-  dom.specMinCpu.textContent = game.specs.minimum.cpu;
-  dom.specMinRam.textContent = game.specs.minimum.ram;
-  dom.specMinGpu.textContent = game.specs.minimum.gpu;
-  dom.specMinStorage.textContent = game.specs.minimum.storage;
+  if (game.specs && game.specs.minimum) {
+    dom.specMinOs.textContent = game.specs.minimum.os || 'Windows 10 64-bit';
+    dom.specMinCpu.textContent = game.specs.minimum.cpu || 'Intel Core i5 / AMD Ryzen 5';
+    dom.specMinRam.textContent = game.specs.minimum.ram || '8 GB RAM';
+    dom.specMinGpu.textContent = game.specs.minimum.gpu || 'DirectX 11 compatible GPU';
+    dom.specMinStorage.textContent = game.specs.minimum.storage || '50 GB space';
+  }
 
-  dom.specRecOs.textContent = game.specs.recommended.os;
-  dom.specRecCpu.textContent = game.specs.recommended.cpu;
-  dom.specRecRam.textContent = game.specs.recommended.ram;
-  dom.specRecGpu.textContent = game.specs.recommended.gpu;
-  dom.specRecStorage.textContent = game.specs.recommended.storage;
+  if (game.specs && game.specs.recommended) {
+    dom.specRecOs.textContent = game.specs.recommended.os || 'Windows 10/11 64-bit';
+    dom.specRecCpu.textContent = game.specs.recommended.cpu || 'Intel Core i7 / AMD Ryzen 7';
+    dom.specRecRam.textContent = game.specs.recommended.ram || '16 GB RAM';
+    dom.specRecGpu.textContent = game.specs.recommended.gpu || 'NVIDIA RTX 3060 / AMD RX 6700';
+    dom.specRecStorage.textContent = game.specs.recommended.storage || '50 GB SSD';
+  }
 
   // Reset specifications active tabs
   dom.specsTabMin.classList.add('active');
@@ -490,11 +669,13 @@ function openGameDetailModal(game) {
 
   // Screenshots Gallery Populate
   dom.modalGameGallery.innerHTML = '';
-  game.screenshots.forEach(src => {
+  const screenshots = game.screenshots && game.screenshots.length > 0 ? game.screenshots : [game.cover];
+  screenshots.forEach(src => {
     const img = document.createElement('img');
     img.className = 'gallery-img';
     img.src = src;
     img.alt = `${game.title} gameplay`;
+    img.onerror = () => { img.src = FALLBACK_COVER; };
     img.addEventListener('click', () => {
       dom.modalGameBanner.src = src;
     });
@@ -503,25 +684,28 @@ function openGameDetailModal(game) {
 
   // Populate Reviews List
   dom.modalGameReviews.innerHTML = '';
-  game.reviews.forEach(rev => {
-    const item = document.createElement('div');
-    item.className = 'review-item';
-    let stars = '';
-    for (let i = 1; i <= 5; i++) {
-      stars += i <= rev.rating ? '<i class="fa-solid fa-star"></i>' : '<i class="fa-regular fa-star"></i>';
-    }
-    item.innerHTML = `
-      <div class="review-header">
-        <span class="review-author">${rev.author}</span>
-        <span class="review-rating">${stars}</span>
-      </div>
-      <p class="review-comment">"${rev.comment}"</p>
-    `;
-    dom.modalGameReviews.appendChild(item);
-  });
+  if (game.reviews && game.reviews.length > 0) {
+    game.reviews.forEach(rev => {
+      const item = document.createElement('div');
+      item.className = 'review-item';
+      let stars = '';
+      for (let i = 1; i <= 5; i++) {
+        stars += i <= rev.rating ? '<i class="fa-solid fa-star"></i>' : '<i class="fa-regular fa-star"></i>';
+      }
+      item.innerHTML = `
+        <div class="review-header">
+          <span class="review-author">${rev.author}</span>
+          <span class="review-rating">${stars}</span>
+        </div>
+        <p class="review-comment">"${rev.comment}"</p>
+      `;
+      dom.modalGameReviews.appendChild(item);
+    });
+  } else {
+    dom.modalGameReviews.innerHTML = '<p style="color: var(--text-muted);">No reviews yet. Be the first to leave a review!</p>';
+  }
 
   // Re-bind click event to Add to Cart inside modal
-  // Remove old event listeners using cloneNode replacement
   const newBuyBtn = dom.modalBtnBuy.cloneNode(true);
   dom.modalBtnBuy.parentNode.replaceChild(newBuyBtn, dom.modalBtnBuy);
   dom.modalBtnBuy = newBuyBtn;
@@ -536,7 +720,6 @@ function openGameDetailModal(game) {
 
 function closeGameDetailModal() {
   dom.gameDetailModal.classList.remove('active');
-  // Only restore scroll if cart is NOT open
   if (!dom.shoppingCartDrawer.classList.contains('active')) {
     document.body.style.overflow = '';
   }
@@ -584,7 +767,6 @@ function closeCheckoutModal() {
 }
 
 function processCheckout() {
-  // Simple form validations (handled naturally by HTML5 but verified here)
   const nameInput = dom.checkoutFormElement.querySelector('#checkout-name').value;
   const emailInput = dom.checkoutFormElement.querySelector('#checkout-email').value;
   
@@ -599,7 +781,6 @@ function processCheckout() {
 
   // Simulate payment processing (1.5 seconds)
   setTimeout(() => {
-    // Generate simulated license activation codes
     dom.successKeysList.innerHTML = '';
     state.cart.forEach(item => {
       const game = gamesData.find(g => g.id === item.gameId);
