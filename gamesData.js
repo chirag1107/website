@@ -9,13 +9,12 @@ const gamesData = [
     developer: "Game Science",
     releaseDate: "Aug 20, 2024",
     platforms: ["PC", "PS5"],
-    cover: "https://shared.cloudflare.steamstatic.com/store_item_assets/steam/apps/2358720/header.jpg",
-    heroImage: "https://shared.cloudflare.steamstatic.com/store_item_assets/steam/apps/2358720/header.jpg",
+    cover: "assets/wukong_banner.jpg",
+    heroImage: "assets/wukong_banner.jpg",
     tagline: "Destiny calls. Set out as the Destined One in an epic journey through Chinese mythology.",
     description: "Black Myth: Wukong is an action RPG rooted in Chinese mythology. You shall set out as the Destined One to venture into the challenges and marvels ahead, to uncover the obscured truth beneath the veil of a glorious legend from the past.",
     screenshots: [
-      "https://shared.cloudflare.steamstatic.com/store_item_assets/steam/apps/2358720/ss_49bb55ea3058866164dfb38d3876e5dbeba9f743.1920x1080.jpg",
-      "https://shared.cloudflare.steamstatic.com/store_item_assets/steam/apps/2358720/header.jpg"
+      "assets/wukong_banner.jpg"
     ],
     specs: {
       minimum: { os: "Windows 10 64-bit", cpu: "Intel Core i5-8400 / AMD Ryzen 5 1600", ram: "16 GB RAM", gpu: "NVIDIA GeForce GTX 1060 6GB / AMD Radeon RX 580 8GB", storage: "130 GB available space (SSD required)" },
@@ -296,12 +295,12 @@ const gamesData = [
     developer: "Rockstar Games",
     releaseDate: "Fall 2025",
     platforms: ["PS5", "Xbox Series X", "PC"],
-    cover: "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&q=80&w=800",
-    heroImage: "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&q=80&w=800",
+    cover: "assets/gta_vi.jpg",
+    heroImage: "assets/gta_vi.jpg",
     tagline: "Welcome to Leonida. The next evolution of the Grand Theft Auto series.",
     description: "Grand Theft Auto VI heads to the state of Leonida, home to the neon-soaked streets of Vice City and beyond in the biggest, most immersive evolution of the Grand Theft Auto series yet.",
     screenshots: [
-      "https://images.unsplash.com/photo-1552820728-8b83bb6b773f?auto=format&fit=crop&q=80&w=800"
+      "assets/gta_vi.jpg"
     ],
     specs: {
       minimum: { os: "Windows 11 64-bit", cpu: "Intel Core i7-10700K / AMD Ryzen 7 3700X", ram: "16 GB RAM", gpu: "NVIDIA RTX 3060 / AMD Radeon RX 6700 XT", storage: "150 GB NVMe SSD" },
@@ -374,12 +373,12 @@ const gamesData = [
     developer: "Insomniac Games",
     releaseDate: "Oct 20, 2023",
     platforms: ["PS5", "PC"],
-    cover: "https://images.unsplash.com/photo-1608889175250-c3b0c1667d3a?auto=format&fit=crop&q=80&w=800",
-    heroImage: "https://images.unsplash.com/photo-1608889175250-c3b0c1667d3a?auto=format&fit=crop&q=80&w=800",
+    cover: "assets/spiderman_2.jpg",
+    heroImage: "assets/spiderman_2.jpg",
     tagline: "Be Greater. Together. Peter Parker and Miles Morales face the ultimate Venom threat.",
     description: "Spider-Men Peter Parker and Miles Morales return for an exciting adventure. Swing, jump, and utilize Web Wings to travel across New York, quickly switching between both heroes with symbiote superpowers.",
     screenshots: [
-      "https://images.unsplash.com/photo-1608889175250-c3b0c1667d3a?auto=format&fit=crop&q=80&w=800"
+      "assets/spiderman_2.jpg"
     ],
     specs: {
       minimum: { os: "Windows 10 64-bit", cpu: "Intel Core i5-8400 / AMD Ryzen 5 2600", ram: "16 GB RAM", gpu: "NVIDIA RTX 2060 / AMD RX 5700", storage: "98 GB SSD" },
@@ -556,12 +555,12 @@ const gamesData = [
     developer: "Naughty Dog LLC",
     releaseDate: "Jan 19, 2024",
     platforms: ["PS5", "PC"],
-    cover: "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&q=80&w=800",
-    heroImage: "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&q=80&w=800",
+    cover: "assets/tlou_2.jpg",
+    heroImage: "assets/tlou_2.jpg",
     tagline: "Five years after their dangerous journey, Ellie and Joel have settled down in Jackson, Wyoming.",
     description: "Experience the winner of over 300 Game of the Year awards, remastered with enhanced graphics, the No Return roguelike survival mode, full DualSense wireless controller integration, and more.",
     screenshots: [
-      "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&q=80&w=800"
+      "assets/tlou_2.jpg"
     ],
     specs: {
       minimum: { os: "Windows 10 64-bit", cpu: "AMD Ryzen 5 3600 / Intel Core i5-8600K", ram: "16 GB RAM", gpu: "NVIDIA RTX 2060 / AMD RX 5700", storage: "100 GB SSD" },
@@ -946,12 +945,12 @@ const gamesData = [
     developer: "Square Enix",
     releaseDate: "Feb 29, 2024",
     platforms: ["PS5", "PC"],
-    cover: "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&q=80&w=800",
-    heroImage: "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&q=80&w=800",
+    cover: "assets/ffvii_rebirth.jpg",
+    heroImage: "assets/ffvii_rebirth.jpg",
     tagline: "The Unknown Journey Continues. Cloud and his allies escape Midgar in pursuit of Sephiroth.",
     description: "Final Fantasy VII Rebirth is the second entry in the Final Fantasy VII remake project, which retells the story of the genre-redefining RPG across three distinct games. Cloud, Barret, Tifa, Aerith and Red XIII escape the dystopian city of Midgar and explore the planet.",
     screenshots: [
-      "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&q=80&w=800"
+      "assets/ffvii_rebirth.jpg"
     ],
     specs: {
       minimum: { os: "Windows 10 64-bit", cpu: "Intel Core i5-8400 / AMD Ryzen 5 2600", ram: "16 GB RAM", gpu: "NVIDIA RTX 2060 / AMD Radeon RX 5700", storage: "150 GB SSD" },
@@ -2688,12 +2687,12 @@ const gamesData = [
     developer: "Nintendo EPD",
     releaseDate: "May 12, 2023",
     platforms: ["Switch"],
-    cover: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&q=80&w=800",
-    heroImage: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&q=80&w=800",
+    cover: "assets/zelda_totk.jpg",
+    heroImage: "assets/zelda_totk.jpg",
     tagline: "An epic adventure across the land, skies, and depths of Hyrule awaits in Tears of the Kingdom.",
     description: "In this sequel to The Legend of Zelda: Breath of the Wild, you’ll decide your own path through the sprawling landscapes of Hyrule and the mysterious islands floating in the vast skies above. Master the Ultrahand ability to build limitless inventions.",
     screenshots: [
-      "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&q=80&w=800"
+      "assets/zelda_totk.jpg"
     ],
     specs: {
       minimum: { os: "Nintendo Switch OS", cpu: "Custom Nvidia Tegra X1", ram: "4 GB LPDDR4", gpu: "Custom Maxwell GPU", storage: "16 GB storage" },
@@ -2714,12 +2713,12 @@ const gamesData = [
     developer: "Nintendo EPD",
     releaseDate: "Mar 3, 2017",
     platforms: ["Switch"],
-    cover: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&q=80&w=800",
-    heroImage: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&q=80&w=800",
+    cover: "assets/zelda_botw.jpg",
+    heroImage: "assets/zelda_botw.jpg",
     tagline: "Step into a world of discovery, exploration, and adventure in The Legend of Zelda: Breath of the Wild.",
     description: "Forget everything you know about The Legend of Zelda games. Step into a world of discovery, exploration, and adventure in The Legend of Zelda: Breath of the Wild, a boundary-breaking new game in the acclaimed series. Travel across vast fields, through forests, and to mountain peaks.",
     screenshots: [
-      "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&q=80&w=800"
+      "assets/zelda_botw.jpg"
     ],
     specs: {
       minimum: { os: "Nintendo Switch OS", cpu: "Custom Nvidia Tegra X1", ram: "4 GB LPDDR4", gpu: "Custom Maxwell GPU", storage: "14 GB storage" },
@@ -2740,12 +2739,12 @@ const gamesData = [
     developer: "Nintendo EPD",
     releaseDate: "Oct 27, 2017",
     platforms: ["Switch"],
-    cover: "https://images.unsplash.com/photo-1612287233207-63a2a7f5b331?auto=format&fit=crop&q=80&w=800",
-    heroImage: "https://images.unsplash.com/photo-1612287233207-63a2a7f5b331?auto=format&fit=crop&q=80&w=800",
+    cover: "assets/mario_odyssey.jpg",
+    heroImage: "assets/mario_odyssey.jpg",
     tagline: "Join Mario on a massive, globe-trotting 3D adventure with his new ally, Cappy!",
     description: "Explore incredible places far from the Mushroom Kingdom as you join Mario and his new ally Cappy on a massive, globe-trotting 3D adventure. Use amazing new abilities—like the power to capture and control objects, animals, and enemies—to collect Power Moons.",
     screenshots: [
-      "https://images.unsplash.com/photo-1612287233207-63a2a7f5b331?auto=format&fit=crop&q=80&w=800"
+      "assets/mario_odyssey.jpg"
     ],
     specs: {
       minimum: { os: "Nintendo Switch OS", cpu: "Custom Nvidia Tegra X1", ram: "4 GB LPDDR4", gpu: "Custom Maxwell GPU", storage: "6 GB storage" },
@@ -2766,12 +2765,12 @@ const gamesData = [
     developer: "Team ASOBI",
     releaseDate: "Sep 6, 2024",
     platforms: ["PS5"],
-    cover: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&q=80&w=800",
-    heroImage: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&q=80&w=800",
+    cover: "assets/astro_bot.jpg",
+    heroImage: "assets/astro_bot.jpg",
     tagline: "Join ASTRO on a supersized space adventure in over 50 planets full of fun, danger and surprises.",
     description: "The PS5® mother ship has been attacked by ASTRO’s long-standing galactic nemesis, scrambling its wires and scattering the crew across space. Only ASTRO can make things right! Setting off on his biggest mission yet, he needs your help to rescue the stranded crew.",
     screenshots: [
-      "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&q=80&w=800"
+      "assets/astro_bot.jpg"
     ],
     specs: {
       minimum: { os: "PlayStation 5 OS", cpu: "Custom AMD Zen 2", ram: "16 GB GDDR6", gpu: "Custom AMD RDNA 2", storage: "66 GB SSD" },

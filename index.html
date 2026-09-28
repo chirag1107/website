@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="no-referrer">
   <title>Vexora | Premium Gaming Store</title>
   
   <!-- SEO Meta Tags -->
@@ -12,6 +13,9 @@
   
   <!-- Font Awesome CDN -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- QR Code Generator CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   
   <!-- Main Stylesheet -->
   <link rel="stylesheet" href="style.css">
@@ -54,6 +58,12 @@
             </a>
           </li>
           <li>
+            <a href="javascript:void(0)" class="nav-item" id="nav-track-order-link" title="Track Order & Download Games">
+              <i class="fa-solid fa-box-archive"></i>
+              <span>Track Order</span>
+            </a>
+          </li>
+          <li>
             <a href="#support" class="nav-item" id="nav-support">
               <i class="fa-solid fa-headset"></i>
               <span>Support</span>
@@ -76,6 +86,18 @@
           <i class="fa-solid fa-bolt-lightning"></i>
           <span class="deals-text">Deals</span>
         </a>
+
+        <!-- Currency Switcher -->
+        <button class="currency-toggle-btn" id="currency-toggle-btn" title="Toggle Currency (USD / INR)">
+          <span class="curr-tag">₹ INR</span>
+        </button>
+
+        <!-- My Library / Keys -->
+        <button class="nav-library-btn" id="nav-library-btn" title="My Purchased Games & Keys">
+          <i class="fa-solid fa-layer-group"></i>
+          <span class="lib-text">Library</span>
+          <span class="lib-count-badge" id="library-badge-count">0</span>
+        </button>
         
         <!-- Cart Trigger -->
         <button class="cart-trigger-btn" id="cart-btn" aria-label="Open shopping cart">
@@ -97,24 +119,32 @@
     </div>
   </header>
 
-  <!-- Hero Section -->
+  <!-- Hero Showcase Section (Dynamic Carousel) -->
   <section class="hero-section">
     <div class="container">
       <div class="hero-banner" id="hero-showcase">
-        <img src="assets/forza_6_banner.png" alt="Forza Horizon 6 Showcase" class="hero-bg" id="hero-banner-bg">
+        <img src="assets/wukong_banner.jpg" alt="Hero Showcase" class="hero-bg" id="hero-banner-bg">
+        <div class="hero-overlay-gradient"></div>
+        
         <div class="hero-content">
-          <span class="hero-badge" id="hero-banner-badge">10% OFF</span>
-          <h1 class="hero-title" id="hero-banner-title">Forza Horizon 6</h1>
-          <p class="hero-tagline" id="hero-banner-tagline">Experience the ultimate driving festival across breathtaking landscapes.</p>
+          <div class="hero-badge-row">
+            <span class="hero-badge" id="hero-banner-badge">15% OFF</span>
+            <span class="hero-tag-live"><i class="fa-solid fa-fire"></i> FEATURED SHOWCASE</span>
+          </div>
+          <h1 class="hero-title" id="hero-banner-title">Black Myth: Wukong</h1>
+          <p class="hero-tagline" id="hero-banner-tagline">Destiny calls. Set out as the Destined One in an epic journey through Chinese mythology.</p>
           
           <div class="hero-meta">
             <div class="hero-price-container">
-              <span class="hero-price" id="hero-banner-price">$62.99</span>
-              <span class="hero-old-price" id="hero-banner-old-price">$69.99</span>
+              <span class="hero-price" id="hero-banner-price">₹4,334</span>
+              <span class="hero-old-price" id="hero-banner-old-price">₹5,099</span>
             </div>
             <div class="hero-rating" aria-label="Rating: 4.9 stars">
               <i class="fa-solid fa-star"></i>
               <span id="hero-banner-rating">4.9</span>
+            </div>
+            <div class="hero-platform-pill">
+              <i class="fa-brands fa-steam"></i> Steam Key
             </div>
           </div>
           
@@ -127,6 +157,16 @@
             </button>
           </div>
         </div>
+
+        <!-- Hero Carousel Dots / Switcher Bar -->
+        <div class="hero-slider-dock" id="hero-slider-dock">
+          <!-- Populated dynamically with mini game preview tabs -->
+        </div>
+
+        <!-- Hero Slider Progress Bar -->
+        <div class="hero-progress-track">
+          <div class="hero-progress-fill" id="hero-progress-fill"></div>
+        </div>
       </div>
     </div>
   </section>
@@ -135,15 +175,25 @@
   <section class="store-section" id="store">
     <div class="container">
       
-      <div class="store-header">
-        <div>
-          <h2 class="store-title">Explore Games</h2>
-          <p class="store-subtitle">Browse over 100+ blockbuster titles, indie hits, and award-winning adventures</p>
+      <!-- Store Header Title Row -->
+      <div class="store-header-row">
+        <div class="store-title-wrap">
+          <div class="store-title-badge-row">
+            <h2 class="store-title">Explore Games</h2>
+            <span class="live-catalog-badge"><span class="pulse-dot"></span> 110+ Games Available</span>
+          </div>
+          <p class="store-subtitle">Browse blockbuster AAA titles, indie masterworks, and award-winning adventures with instant UPI delivery</p>
         </div>
-        
-        <!-- Category Filters -->
-        <div class="filter-controls" id="genre-filters-container" role="tablist" aria-label="Game genres">
-          <button class="filter-btn active" role="tab" aria-selected="true" data-genre="all"><i class="fa-solid fa-gamepad"></i> All Games</button>
+      </div>
+
+      <!-- Cyberpunk Genre Filter Slider (No Ugly Scrollbar, Smooth Arrows) -->
+      <div class="filter-slider-container">
+        <button type="button" class="filter-nav-arrow filter-nav-left" id="filter-scroll-left" aria-label="Scroll filters left">
+          <i class="fa-solid fa-chevron-left"></i>
+        </button>
+
+        <div class="filter-controls-track" id="genre-filters-container" role="tablist" aria-label="Game genres">
+          <button class="filter-btn active" role="tab" aria-selected="true" data-genre="all"><i class="fa-solid fa-layer-group"></i> All Games</button>
           <button class="filter-btn" role="tab" aria-selected="false" data-genre="action"><i class="fa-solid fa-burst"></i> Action</button>
           <button class="filter-btn" role="tab" aria-selected="false" data-genre="rpg"><i class="fa-solid fa-dragon"></i> RPG</button>
           <button class="filter-btn" role="tab" aria-selected="false" data-genre="shooter"><i class="fa-solid fa-crosshairs"></i> Shooter</button>
@@ -155,25 +205,37 @@
           <button class="filter-btn" role="tab" aria-selected="false" data-genre="adventure"><i class="fa-solid fa-compass"></i> Adventure</button>
           <button class="filter-btn" role="tab" aria-selected="false" data-genre="indie"><i class="fa-solid fa-wand-magic-sparkles"></i> Indie</button>
         </div>
+
+        <button type="button" class="filter-nav-arrow filter-nav-right" id="filter-scroll-right" aria-label="Scroll filters right">
+          <i class="fa-solid fa-chevron-right"></i>
+        </button>
       </div>
       
-      <!-- Store Toolbar: Status & Sort Controls -->
+      <!-- Store Toolbar: Quick Chips & Sort Controls -->
       <div class="store-toolbar">
-        <div class="catalog-status" id="catalog-status-count">
-          Showing <span id="showing-count">24</span> of <span id="total-count">110</span> Games
+        <div class="quick-filters-row">
+          <button type="button" class="quick-filter-chip" data-quick="hot"><i class="fa-solid fa-fire" style="color: #ff5500;"></i> Hot Releases</button>
+          <button type="button" class="quick-filter-chip" data-quick="deals"><i class="fa-solid fa-bolt" style="color: #fbbf24;"></i> Flash Deals</button>
+          <button type="button" class="quick-filter-chip" data-quick="top-rated"><i class="fa-solid fa-star" style="color: #10b981;"></i> 4.8+ Rated</button>
         </div>
-        <div class="sort-wrapper">
-          <label for="catalog-sort-select" class="sort-label">
-            <i class="fa-solid fa-arrow-down-short-wide"></i> Sort:
-          </label>
-          <select id="catalog-sort-select" class="catalog-sort-select" aria-label="Sort games">
-            <option value="featured">Featured / Popular</option>
-            <option value="rating-desc">Highest Rated (★)</option>
-            <option value="discount-desc">Biggest Discount (%)</option>
-            <option value="price-asc">Price: Low to High</option>
-            <option value="price-desc">Price: High to Low</option>
-            <option value="title-asc">Title: A to Z</option>
-          </select>
+
+        <div class="store-toolbar-right">
+          <div class="catalog-status" id="catalog-status-count">
+            Showing <span id="showing-count">24</span> of <span id="total-count">110</span> Games
+          </div>
+          <div class="sort-wrapper">
+            <label for="catalog-sort-select" class="sort-label">
+              <i class="fa-solid fa-arrow-down-short-wide"></i> Sort:
+            </label>
+            <select id="catalog-sort-select" class="catalog-sort-select" aria-label="Sort games">
+              <option value="featured">Featured / Popular</option>
+              <option value="rating-desc">Highest Rated (★)</option>
+              <option value="discount-desc">Biggest Discount (%)</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="title-asc">Title: A to Z</option>
+            </select>
+          </div>
         </div>
       </div>
 
@@ -388,103 +450,597 @@
     </div>
   </div>
 
-  <!-- Checkout Modal -->
+  <!-- Comprehensive UPI Purchasing & Checkout Modal -->
   <div class="modal-overlay" id="checkout-modal">
-    <div class="modal-wrapper" style="max-width: 800px;">
+    <div class="modal-wrapper checkout-modal-wrapper">
       <button class="modal-close" id="checkout-close-btn" aria-label="Close checkout"><i class="fa-solid fa-xmark"></i></button>
       
-      <!-- Checkout Form View -->
-      <div class="checkout-modal-body" id="checkout-form-view">
-        <h2 class="modal-title" style="margin-bottom: 24px;"><i class="fa-solid fa-credit-card" style="color: var(--primary);"></i> Secure Checkout</h2>
-        
+      <!-- Checkout Stepper Progress Bar -->
+      <div class="checkout-stepper">
+        <div class="step-node active" id="step-node-1" data-step="1">
+          <span class="step-num">1</span>
+          <span class="step-label">Details</span>
+        </div>
+        <div class="step-line" id="step-line-1"></div>
+        <div class="step-node" id="step-node-2" data-step="2">
+          <span class="step-num">2</span>
+          <span class="step-label">Scan & Pay</span>
+        </div>
+        <div class="step-line" id="step-line-2"></div>
+        <div class="step-node" id="step-node-3" data-step="3">
+          <span class="step-num">3</span>
+          <span class="step-label">Verify UTR</span>
+        </div>
+        <div class="step-line" id="step-line-3"></div>
+        <div class="step-node" id="step-node-4" data-step="4">
+          <span class="step-num">4</span>
+          <span class="step-label">Keys & Receipt</span>
+        </div>
+      </div>
+
+      <!-- ============================================ -->
+      <!-- STEP 1: BILLING DETAILS & ORDER REVIEW      -->
+      <!-- ============================================ -->
+      <div class="checkout-step-content active" id="checkout-step-1">
         <div class="checkout-grid">
           
           <!-- Form Section -->
-          <div>
-            <h3 class="checkout-section-title">Billing & Delivery Details</h3>
+          <div class="checkout-form-col">
+            <h3 class="checkout-section-title"><i class="fa-solid fa-user-shield"></i> Buyer Information</h3>
             <form class="checkout-form" id="checkout-form-element" onsubmit="return false;">
               <div class="form-group">
-                <label for="checkout-name">Full Name</label>
-                <input type="text" class="form-input" id="checkout-name" required placeholder="John Doe">
+                <label for="checkout-name"><i class="fa-regular fa-user"></i> Full Name <span class="req">*</span></label>
+                <input type="text" class="form-input" id="checkout-name" required placeholder="Chirag Patil">
               </div>
               <div class="form-group">
-                <label for="checkout-email">Email Address</label>
-                <input type="email" class="form-input" id="checkout-email" required placeholder="john@example.com">
+                <label for="checkout-email"><i class="fa-regular fa-envelope"></i> Email (for instant CD Key delivery) <span class="req">*</span></label>
+                <input type="email" class="form-input" id="checkout-email" required placeholder="gamer@example.com">
               </div>
-              
-              <h3 class="checkout-section-title" style="margin-top: 16px;">Simulated Payment</h3>
               <div class="form-group">
-                <label for="checkout-card">Card Number</label>
-                <input type="text" class="form-input" id="checkout-card" required placeholder="4111 2222 3333 4444" pattern="[0-9\s]{13,19}">
+                <label for="checkout-phone"><i class="fa-solid fa-mobile-screen"></i> Phone Number (UPI confirmation SMS) <span class="opt">(Optional)</span></label>
+                <input type="tel" class="form-input" id="checkout-phone" placeholder="+91 98765 43210">
               </div>
-              
-              <div class="form-group-row">
-                <div class="form-group">
-                  <label for="checkout-expiry">Expiry Date</label>
-                  <input type="text" class="form-input" id="checkout-expiry" required placeholder="MM/YY">
+
+              <!-- Coupon Code Box -->
+              <div class="coupon-box">
+                <label for="checkout-coupon"><i class="fa-solid fa-ticket"></i> Have a Promo Code?</label>
+                <div class="coupon-input-group">
+                  <input type="text" class="form-input coupon-input" id="checkout-coupon" placeholder="Try CHIRAG50 or VEXORA20">
+                  <button type="button" class="btn btn-secondary btn-sm" id="btn-apply-coupon">Apply</button>
                 </div>
-                <div class="form-group">
-                  <label for="checkout-cvv">CVV</label>
-                  <input type="password" class="form-input" id="checkout-cvv" required placeholder="***" pattern="[0-9]{3,4}">
+                <div class="coupon-applied-tag" id="coupon-applied-badge" style="display: none;">
+                  <span><i class="fa-solid fa-circle-check"></i> <span id="coupon-name-text">CHIRAG50</span> Applied (<span id="coupon-percent-text">50% OFF</span>)</span>
+                  <button type="button" class="coupon-remove-btn" id="btn-remove-coupon" title="Remove coupon"><i class="fa-solid fa-xmark"></i></button>
                 </div>
               </div>
-              
-              <button type="submit" class="btn btn-primary" style="margin-top: 16px; width: 100%;" id="checkout-submit-btn">
-                Complete Payment & Get Keys
+
+              <div class="payment-method-preview">
+                <div class="method-badge active">
+                  <i class="fa-solid fa-qrcode" style="color: var(--primary);"></i>
+                  <div class="method-info">
+                    <span class="method-name">UPI Instant Payment (Zero Fee)</span>
+                    <span class="method-sub">Pay via GPay, PhonePe, Paytm, BHIM to <strong>chiragpatil1106@fam</strong></span>
+                  </div>
+                  <span class="method-tag">Recommended</span>
+                </div>
+              </div>
+
+              <button type="button" class="btn btn-primary btn-step-next" id="btn-goto-step-2">
+                <span>Proceed to UPI Payment</span> <i class="fa-solid fa-arrow-right"></i>
               </button>
             </form>
           </div>
           
           <!-- Order Summary Section -->
-          <div>
-            <h3 class="checkout-section-title">Order Summary</h3>
+          <div class="checkout-summary-col">
+            <h3 class="checkout-section-title"><i class="fa-solid fa-bag-shopping"></i> Order Summary</h3>
             <div class="checkout-summary-card">
               <div class="checkout-summary-list" id="checkout-summary-items">
                 <!-- Dynamically populated -->
               </div>
               
-              <div style="border-top: 1px solid var(--border-color); padding-top: 16px;">
-                <div class="cart-summary-row" style="margin-bottom: 8px;">
+              <div class="summary-breakdown">
+                <div class="cart-summary-row">
                   <span>Subtotal</span>
                   <span id="checkout-subtotal-val">$0.00</span>
                 </div>
-                <div class="cart-summary-row" style="margin-bottom: 8px;">
+                <div class="cart-summary-row" id="checkout-discount-row">
                   <span>Discount</span>
                   <span id="checkout-discount-val" style="color: var(--secondary);">$0.00</span>
                 </div>
-                <div class="cart-total-row" style="margin-top: 12px; margin-bottom: 0; padding-top: 12px;">
-                  <span>Total</span>
-                  <span id="checkout-total-val">$0.00</span>
+                <div class="cart-summary-row" id="checkout-coupon-row" style="display: none;">
+                  <span>Promo Code Savings</span>
+                  <span id="checkout-coupon-val" style="color: #10b981;">-$0.00</span>
+                </div>
+                <div class="cart-summary-row">
+                  <span>Convenience / Gateway Fee</span>
+                  <span style="color: #10b981; font-weight: 600;">FREE (₹0.00)</span>
+                </div>
+                <div class="cart-total-row highlight">
+                  <div>
+                    <span>Total Payable</span>
+                    <span class="inr-sub-hint" id="checkout-inr-equiv">≈ ₹0.00</span>
+                  </div>
+                  <span class="total-big-val" id="checkout-total-val">$0.00</span>
                 </div>
               </div>
             </div>
             
-            <div style="text-align: center; margin-top: 24px; color: var(--text-muted); font-size: 12px;">
-              <i class="fa-solid fa-lock" style="color: var(--primary);"></i> SSL Encrypted & Secure
+            <div class="security-badges">
+              <span><i class="fa-solid fa-shield-halved" style="color: var(--primary);"></i> 256-Bit SSL</span>
+              <span><i class="fa-solid fa-bolt" style="color: #fbbf24;"></i> Instant Delivery</span>
+              <span><i class="fa-solid fa-certificate" style="color: #10b981;"></i> Official Keys</span>
             </div>
           </div>
           
         </div>
       </div>
-      
-      <!-- Checkout Success View -->
-      <div class="checkout-success-view" id="checkout-success-view">
-        <div class="success-icon">
-          <i class="fa-solid fa-check"></i>
+
+      <!-- ============================================ -->
+      <!-- STEP 2: REAL UPI SCAN & PAY SCREEN          -->
+      <!-- ============================================ -->
+      <div class="checkout-step-content" id="checkout-step-2">
+        <div class="upi-gateway-container">
+          
+          <div class="upi-header-card">
+            <div class="upi-merchant-badge">
+              <div class="merchant-avatar">
+                <i class="fa-solid fa-store"></i>
+              </div>
+              <div class="merchant-meta">
+                <div class="merchant-name-row">
+                  <span class="merchant-title">Chirag Patil</span>
+                  <span class="verified-pill"><i class="fa-solid fa-circle-check"></i> Verified Merchant</span>
+                </div>
+                <div class="merchant-vpa-row">
+                  <span class="merchant-vpa" id="upi-display-vpa">chiragpatil1106@fam</span>
+                  <button type="button" class="btn-copy-mini" id="btn-copy-vpa" title="Copy UPI ID">
+                    <i class="fa-regular fa-copy"></i> Copy
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Amount Highlight & Countdown -->
+            <div class="upi-amount-pill">
+              <span class="upi-amt-label">Payable Amount:</span>
+              <span class="upi-amt-value" id="upi-payable-amount">₹0</span>
+              <button type="button" class="btn-copy-mini" id="btn-copy-amount" title="Copy Amount">
+                <i class="fa-regular fa-copy"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Session Countdown Banner -->
+          <div class="upi-timer-banner">
+            <i class="fa-solid fa-clock-rotate-left"></i>
+            <span>Payment Session Expires in: <strong id="upi-timer-digits">09:59</strong></span>
+            <div class="timer-bar-track">
+              <div class="timer-bar-fill" id="upi-timer-fill"></div>
+            </div>
+          </div>
+
+          <!-- Scanner Display & Toggle -->
+          <div class="upi-scanner-wrapper">
+            
+            <div class="scanner-view-toggle">
+              <button type="button" class="toggle-btn active" id="btn-toggle-dynamic-qr">
+                <i class="fa-solid fa-bolt-lightning"></i> Dynamic QR (Auto Amount)
+              </button>
+              <button type="button" class="toggle-btn" id="btn-toggle-static-qr">
+                <i class="fa-solid fa-image"></i> Official Scanner Card
+              </button>
+            </div>
+
+            <!-- Dynamic QR Code Container -->
+            <div class="qr-canvas-box" id="dynamic-qr-box">
+              <div class="qr-cyber-frame">
+                <div class="scanner-laser"></div>
+                <div id="upi-dynamic-qrcode"></div>
+              </div>
+              <p class="qr-instruction">Scan with any UPI App to auto-fill ₹<span id="qr-instruction-amt">0</span> to <strong>chiragpatil1106@fam</strong></p>
+            </div>
+
+            <!-- Official Scanner Card Container -->
+            <div class="qr-static-box" id="static-qr-box" style="display: none;">
+              <div class="static-qr-frame">
+                <img src="assets/chirag_upi.png" alt="Chirag Patil UPI Scanner (chiragpatil1106@fam)" class="user-scanner-img" id="user-scanner-img">
+              </div>
+              <p class="qr-instruction">Scan Chirag Patil's Trio UPI QR with any scanner app</p>
+            </div>
+
+            <!-- Supported UPI Apps Bar -->
+            <div class="upi-apps-section">
+              <span class="upi-apps-label">Pay with Any UPI App:</span>
+              <div class="upi-app-chips">
+                <a href="#" class="upi-app-chip" id="chip-gpay" target="_blank" title="Pay with Google Pay">
+                  <i class="fa-brands fa-google-pay"></i> GPay
+                </a>
+                <a href="#" class="upi-app-chip" id="chip-phonepe" target="_blank" title="Pay with PhonePe">
+                  <i class="fa-solid fa-mobile-button"></i> PhonePe
+                </a>
+                <a href="#" class="upi-app-chip" id="chip-paytm" target="_blank" title="Pay with Paytm">
+                  <i class="fa-solid fa-wallet"></i> Paytm
+                </a>
+                <a href="#" class="upi-app-chip" id="chip-bhim" target="_blank" title="Pay with BHIM">
+                  <i class="fa-solid fa-building-columns"></i> BHIM
+                </a>
+                <a href="#" class="upi-app-chip" id="chip-generic-upi" target="_blank" title="Open Default UPI App">
+                  <i class="fa-solid fa-arrow-up-right-from-square"></i> Open UPI App
+                </a>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Step 2 Footer Navigation -->
+          <div class="upi-nav-actions">
+            <button type="button" class="btn btn-secondary btn-step-prev" id="btn-backto-step-1">
+              <i class="fa-solid fa-arrow-left"></i> Back
+            </button>
+            <button type="button" class="btn btn-primary btn-step-next" id="btn-goto-step-3">
+              <span>I Have Sent Payment</span> <i class="fa-solid fa-circle-check"></i>
+            </button>
+          </div>
+
         </div>
-        <h3 class="success-title">Order Complete!</h3>
-        <p class="success-message">Thank you for your order, <strong id="success-buyer-name">Gamer</strong>! Your game keys have been generated and sent to <span id="success-buyer-email">your email</span>.</p>
-        
-        <div style="background: rgba(0, 240, 255, 0.03); border: 1px solid var(--border-color); border-radius: 12px; padding: 24px; width: 100%; max-width: 450px; margin: 0 auto 32px auto; text-align: left;">
-          <h4 style="color: white; font-size: 15px; margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.05em; border-bottom: 1px solid var(--border-color); padding-bottom: 6px;">Your Game Activation Keys</h4>
-          <ul id="success-keys-list" style="list-style: none; display: flex; flex-direction: column; gap: 12px; font-family: monospace; font-size: 14px; color: var(--primary);">
-            <!-- Generated codes -->
-          </ul>
+      </div>
+
+      <!-- ============================================ -->
+      <!-- STEP 3: UTR / REFERENCE ID VERIFICATION     -->
+      <!-- ============================================ -->
+      <div class="checkout-step-content" id="checkout-step-3">
+        <div class="utr-verification-container">
+          
+          <div class="utr-header">
+            <div class="utr-icon-box">
+              <i class="fa-solid fa-receipt"></i>
+            </div>
+            <h3 class="utr-title">Confirm Your UPI Payment</h3>
+            <p class="utr-subtitle">Please provide your 12-digit UPI Reference Number / UTR ID from your banking or UPI app to verify payment to <strong>chiragpatil1106@fam</strong>.</p>
+          </div>
+
+          <div class="utr-details-card">
+            <div class="utr-info-row">
+              <span>Order Number:</span>
+              <strong id="utr-order-id-display">VX-892401</strong>
+            </div>
+            <div class="utr-info-row">
+              <span>Amount Paid:</span>
+              <strong class="inr-accent" id="utr-amount-display">₹0.00</strong>
+            </div>
+            <div class="utr-info-row">
+              <span>Beneficiary:</span>
+              <span>Chirag Patil (chiragpatil1106@fam)</span>
+            </div>
+          </div>
+
+          <form class="utr-form" id="utr-form-element" onsubmit="return false;">
+            
+            <div class="form-group">
+              <label for="utr-input-number">
+                <i class="fa-solid fa-key"></i> 12-Digit UPI Ref / UTR Number <span class="req">*</span>
+              </label>
+              <div class="utr-input-wrapper">
+                <input type="text" class="form-input utr-input" id="utr-input-number" required maxlength="12" placeholder="e.g. 428901234567" pattern="[0-9]{12}">
+                <button type="button" class="btn-demo-autofill" id="btn-demo-autofill" title="Auto-fill test UTR for instant verification">
+                  <i class="fa-solid fa-wand-magic-sparkles"></i> Auto Test UTR
+                </button>
+              </div>
+              <span class="input-hint"><i class="fa-solid fa-circle-info"></i> Found under "Transaction Details" or "UPI Ref ID" in Google Pay / PhonePe / Paytm.</span>
+            </div>
+
+            <!-- Optional Screenshot Upload -->
+            <div class="form-group">
+              <label for="utr-screenshot-upload">
+                <i class="fa-solid fa-camera"></i> Upload Payment Screenshot <span class="opt">(Optional)</span>
+              </label>
+              <div class="file-dropzone" id="utr-dropzone">
+                <input type="file" id="utr-screenshot-upload" accept="image/*" class="file-input-hidden">
+                <div class="dropzone-content" id="dropzone-prompt">
+                  <i class="fa-solid fa-cloud-arrow-up"></i>
+                  <span>Click to browse or drop payment screenshot</span>
+                </div>
+                <div class="dropzone-preview" id="dropzone-preview" style="display: none;">
+                  <img src="" alt="Proof Preview" id="proof-img-preview">
+                  <span id="proof-file-name">screenshot.png</span>
+                  <button type="button" class="remove-proof-btn" id="btn-remove-proof"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Verification Progress Box (Hidden by default) -->
+            <div class="verification-progress-box" id="verification-progress-box" style="display: none;">
+              <div class="verify-spinner">
+                <i class="fa-solid fa-spinner fa-spin"></i>
+              </div>
+              <div class="verify-steps">
+                <div class="v-step active" id="vstep-1"><i class="fa-solid fa-check"></i> Connecting to UPI Banking Network...</div>
+                <div class="v-step" id="vstep-2"><i class="fa-solid fa-circle-notch fa-spin"></i> Verifying ₹<span id="vstep-amt">0</span> to chiragpatil1106@fam...</div>
+                <div class="v-step" id="vstep-3"><i class="fa-regular fa-circle"></i> Minting Cryptographic Game Keys...</div>
+              </div>
+            </div>
+
+            <div class="utr-nav-actions">
+              <button type="button" class="btn btn-secondary btn-step-prev" id="btn-backto-step-2">
+                <i class="fa-solid fa-arrow-left"></i> Change Payment
+              </button>
+              <button type="submit" class="btn btn-primary btn-step-next" id="btn-verify-utr">
+                <i class="fa-solid fa-shield-check"></i> Verify & Claim License Keys
+              </button>
+            </div>
+
+          </form>
+
         </div>
-        
-        <button class="btn btn-primary" id="success-continue-btn">Continue Shopping</button>
+      </div>
+
+      <!-- ============================================ -->
+      <!-- STEP 4: ORDER SUCCESS & INSTANT CD KEY HUB   -->
+      <!-- ============================================ -->
+      <div class="checkout-step-content" id="checkout-step-4">
+        <div class="checkout-success-view">
+          
+          <!-- Live Verification Status Banner -->
+          <div id="checkout-status-banner" class="order-status-banner pending">
+            <div class="status-banner-icon" id="status-banner-icon">
+              <i class="fa-solid fa-hourglass-half fa-spin"></i>
+            </div>
+            <div class="status-banner-content">
+              <div class="status-banner-title" id="status-banner-title">Awaiting Payment Verification</div>
+              <div class="status-banner-desc" id="status-banner-desc">
+                Your payment reference has been submitted to Chirag Patil (chiragpatil1106@fam). Once Chirag approves the payment in his merchant console, your direct digital game downloads will unlock right here automatically.
+              </div>
+              <div class="polling-indicator" id="status-polling-indicator">
+                <span class="polling-dot"></span> Checking live status every 4 seconds...
+              </div>
+            </div>
+            <button type="button" class="btn btn-secondary" id="btn-manual-poll-status" style="font-size: 12px; padding: 8px 14px; white-space: nowrap;">
+              <i class="fa-solid fa-rotate"></i> Check Status
+            </button>
+          </div>
+
+          <!-- Order Summary Meta Card -->
+          <div class="order-receipt-card">
+            <div class="receipt-row">
+              <span>Order Reference:</span>
+              <strong id="success-order-id">#VX-202601</strong>
+            </div>
+            <div class="receipt-row">
+              <span>Customer:</span>
+              <strong id="success-buyer-name">Gamer</strong>
+            </div>
+            <div class="receipt-row">
+              <span>Delivery Email:</span>
+              <span id="success-buyer-email">gamer@example.com</span>
+            </div>
+            <div class="receipt-row">
+              <span>UTR Reference:</span>
+              <strong class="font-mono" id="success-utr-code">428901234567</strong>
+            </div>
+            <div class="receipt-row">
+              <span>Total Paid:</span>
+              <strong class="inr-accent" id="success-total-paid">₹0.00</strong>
+            </div>
+          </div>
+
+          <!-- Direct Digital Game Downloads Hub (Unlocked on Approval) -->
+          <div class="direct-downloads-hub" id="direct-downloads-hub" style="display: none;">
+            <div class="downloads-hub-header">
+              <div class="downloads-hub-title">
+                <i class="fa-solid fa-cloud-arrow-down"></i> Direct Digital Game Downloads Unlocked
+              </div>
+              <span style="font-size: 12px; color: #00ff88; font-weight: 700; background: rgba(0,255,136,0.1); padding: 4px 10px; border-radius: 20px; border: 1px solid rgba(0,255,136,0.3);">
+                <i class="fa-solid fa-bolt"></i> Official High-Speed CDN
+              </span>
+            </div>
+            <div class="downloads-package-list" id="direct-downloads-list">
+              <!-- Dynamically populated download package cards -->
+            </div>
+          </div>
+
+          <!-- Game License Keys Container -->
+          <div class="keys-delivery-container" id="keys-delivery-container" style="display: none;">
+            <div class="keys-header">
+              <h3 class="keys-title"><i class="fa-solid fa-key"></i> Backup Activation & License Keys</h3>
+              <button type="button" class="btn-copy-all-keys" id="btn-copy-all-keys">
+                <i class="fa-regular fa-copy"></i> Copy All Keys
+              </button>
+            </div>
+            <div class="keys-card-list" id="success-keys-list">
+              <!-- Dynamically populated game key cards -->
+            </div>
+          </div>
+
+          <!-- Key Activation Help Accordion -->
+          <div class="activation-guide-box">
+            <h4><i class="fa-brands fa-steam"></i> Quick Activation Guide</h4>
+            <ol>
+              <li>Open <strong>Steam</strong> / <strong>Epic Games Launcher</strong> / <strong>PlayStation Store</strong>.</li>
+              <li>Click <strong>Games</strong> &gt; <strong>Activate a Product...</strong> or <strong>Redeem Code</strong>.</li>
+              <li>Paste your game key from above and start downloading immediately!</li>
+            </ol>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="success-actions-row">
+            <button type="button" class="btn btn-outline" id="btn-download-invoice">
+              <i class="fa-solid fa-file-invoice-dollar"></i> Download Official Receipt / Invoice
+            </button>
+            <button type="button" class="btn btn-secondary" id="btn-view-library">
+              <i class="fa-solid fa-gamepad"></i> Open My Game Library
+            </button>
+            <button type="button" class="btn btn-primary" id="success-continue-btn">
+              <i class="fa-solid fa-cart-shopping"></i> Continue Shopping
+            </button>
+          </div>
+
+        </div>
       </div>
       
+    </div>
+  </div>
+
+  <!-- My Game Library & Orders Modal -->
+  <div class="modal-overlay" id="library-modal">
+    <div class="modal-wrapper library-modal-wrapper">
+      <button class="modal-close" id="library-close-btn" aria-label="Close library"><i class="fa-solid fa-xmark"></i></button>
+      
+      <!-- Library Top Header -->
+      <div class="library-header">
+        <div class="library-header-main">
+          <div class="library-title-group">
+            <i class="fa-solid fa-gamepad library-icon"></i>
+            <div>
+              <div class="library-title-row">
+                <h2 class="library-title">My Games Vault</h2>
+                <span class="lib-gamer-tag"><i class="fa-solid fa-circle-check" style="color: #10b981;"></i> Gamer Library</span>
+              </div>
+              <p class="library-subtitle">Your collection of unlocked digital games, CD keys, and cloud licenses</p>
+            </div>
+          </div>
+
+          <div class="library-header-actions">
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-lib-browse-store">
+              <i class="fa-solid fa-cart-shopping"></i> Browse Store
+            </button>
+          </div>
+        </div>
+
+        <!-- Library Navigation Tabs & Search -->
+        <div class="library-toolbar">
+          <div class="library-tabs">
+            <button type="button" class="lib-tab-btn active" id="lib-tab-games" data-tab="games">
+              <i class="fa-solid fa-grid-2"></i> Games Collection (<span id="lib-games-count">0</span>)
+            </button>
+            <button type="button" class="lib-tab-btn" id="lib-tab-keys" data-tab="keys">
+              <i class="fa-solid fa-key"></i> Key Vault
+            </button>
+            <button type="button" class="lib-tab-btn" id="lib-tab-orders" data-tab="orders">
+              <i class="fa-solid fa-receipt"></i> Order Invoices
+            </button>
+          </div>
+
+          <div class="library-search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="lib-search-input" placeholder="Search my library...">
+          </div>
+        </div>
+      </div>
+
+      <!-- Library View Content -->
+      <div class="library-content" id="library-content-container">
+        <!-- Dynamically rendered by app.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Game Launcher HUD Simulation Modal -->
+  <div class="modal-overlay" id="launcher-modal">
+    <div class="modal-wrapper launcher-modal-wrapper">
+      <button class="modal-close" id="launcher-close-btn"><i class="fa-solid fa-xmark"></i></button>
+      <div class="launcher-body">
+        <div class="launcher-banner-box">
+          <img src="" alt="" id="launcher-game-bg" class="launcher-bg">
+          <div class="launcher-overlay-gradient"></div>
+          <div class="launcher-game-info">
+            <span class="launcher-badge" id="launcher-game-genre">ACTION RPG</span>
+            <h2 class="launcher-title" id="launcher-game-title">Game Title</h2>
+            <p class="launcher-platform" id="launcher-game-platform"><i class="fa-brands fa-windows"></i> PC • Steam Edition</p>
+          </div>
+        </div>
+
+        <div class="launcher-controls">
+          <div class="launcher-status-row">
+            <span class="status-indicator live"><span class="status-dot"></span> Ready to Launch</span>
+            <span class="cloud-status"><i class="fa-solid fa-cloud-arrow-up"></i> Cloud Saves Synced</span>
+            <span class="playtime-status"><i class="fa-solid fa-stopwatch"></i> Played: <strong>48 hrs</strong></span>
+          </div>
+
+          <div class="launcher-key-box">
+            <span>Your License Key:</span>
+            <strong class="font-mono" id="launcher-game-key">VX99-XXXX-XXXX-XXXX</strong>
+            <button type="button" class="btn-copy-mini" id="btn-copy-launcher-key"><i class="fa-regular fa-copy"></i> Copy</button>
+          </div>
+
+          <div class="launcher-actions-row">
+            <button type="button" class="btn btn-primary btn-launch-game" id="btn-launch-game-exec">
+              <i class="fa-solid fa-play"></i> Launch Game
+            </button>
+            <a href="https://store.steampowered.com/account/registerkey" target="_blank" class="btn btn-outline" id="btn-redeem-steam">
+              <i class="fa-brands fa-steam"></i> Redeem on Steam
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Official Printable Invoice Template (Hidden / Used for Printing) -->
+  <div class="invoice-printable-container" id="invoice-printable-container">
+    <div class="invoice-box" id="invoice-box-element">
+      <div class="invoice-header">
+        <div class="inv-brand">
+          <h2>VEXORA GAMING LTD.</h2>
+          <p>Official Digital Game Store</p>
+          <p class="inv-merchant">Merchant: Chirag Patil (UPI: chiragpatil1106@fam)</p>
+        </div>
+        <div class="inv-meta">
+          <h3>TAX INVOICE / RECEIPT</h3>
+          <p>Invoice No: <strong id="inv-no">VX-99120</strong></p>
+          <p>Date: <span id="inv-date">2026-08-25</span></p>
+          <p>Payment: <strong style="color: #059669;">UPI VERIFIED</strong></p>
+        </div>
+      </div>
+
+      <div class="inv-parties">
+        <div class="inv-party">
+          <strong>Sold By:</strong>
+          <p>Vexora Digital Interactive Pvt Ltd</p>
+          <p>Authorized Payee: Chirag Patil</p>
+          <p>VPA: chiragpatil1106@fam</p>
+        </div>
+        <div class="inv-party">
+          <strong>Billed To:</strong>
+          <p id="inv-customer-name">Chirag Patil</p>
+          <p id="inv-customer-email">gamer@example.com</p>
+          <p>UTR No: <span id="inv-utr-number">428901234567</span></p>
+        </div>
+      </div>
+
+      <table class="inv-table">
+        <thead>
+          <tr>
+            <th>Item Description</th>
+            <th>Platform</th>
+            <th>License Key</th>
+            <th>Qty</th>
+            <th>Price</th>
+          </tr>
+        </thead>
+        <tbody id="inv-table-body">
+          <!-- Dynamically populated -->
+        </tbody>
+        <tfoot>
+          <tr>
+            <td colspan="4" class="text-right">Subtotal:</td>
+            <td id="inv-subtotal">$0.00</td>
+          </tr>
+          <tr>
+            <td colspan="4" class="text-right">Discount:</td>
+            <td id="inv-discount">-$0.00</td>
+          </tr>
+          <tr>
+            <td colspan="4" class="text-right font-bold">Total Paid (INR):</td>
+            <td class="font-bold" id="inv-total-inr">₹0.00</td>
+          </tr>
+        </tfoot>
+      </table>
+
+      <div class="inv-footer">
+        <p>Thank you for purchasing with Vexora! All keys are authentic, lifetime-guaranteed, and licensed directly for your personal gaming account.</p>
+        <p class="inv-support">Need assistance? Contact support at support@vexora.com or discord.gg/vexora</p>
+      </div>
     </div>
   </div>
 
@@ -524,6 +1080,7 @@
         <div class="footer-col">
           <h4>Support</h4>
           <ul>
+            <li><a href="javascript:void(0)" id="footer-track-order-link"><i class="fa-solid fa-box-archive"></i> Track Order & Downloads</a></li>
             <li><a href="#">Contact Us</a></li>
             <li><a href="#">Refund Policy</a></li>
             <li><a href="#">FAQ & Help Center</a></li>
@@ -550,7 +1107,34 @@
         </div>
       </div>
     </div>
-  </footer>
+  <!-- Order Tracking & Re-Download Modal -->
+  <div class="modal-overlay" id="tracker-modal">
+    <div class="modal-wrapper tracker-modal-wrapper">
+      <button class="modal-close" id="tracker-close-btn" aria-label="Close Tracker"><i class="fa-solid fa-xmark"></i></button>
+      <div style="text-align: center; margin-bottom: 16px;">
+        <div style="width: 48px; height: 48px; border-radius: 12px; background: rgba(0,240,255,0.1); border: 1px solid var(--primary); display: flex; align-items: center; justify-content: center; margin: 0 auto 12px; font-size: 20px; color: var(--primary);">
+          <i class="fa-solid fa-box-archive"></i>
+        </div>
+        <h3 style="font-size: 20px; font-weight: 800;">Track Order & Re-Download Games</h3>
+        <p style="font-size: 13px; color: var(--text-muted); margin-top: 4px;">Enter your Order ID (e.g. VX-...) or Email address to view order verification status and download links.</p>
+      </div>
+
+      <form id="tracker-form" onsubmit="return false;">
+        <div class="tracker-search-box">
+          <input type="text" id="tracker-query-input" class="form-input" placeholder="e.g. VX-2026-1024 or email@example.com" required>
+          <button type="submit" class="btn btn-primary" id="btn-submit-track" style="padding: 0 20px;">
+            <i class="fa-solid fa-magnifying-glass"></i> Search
+          </button>
+        </div>
+      </form>
+
+      <div id="tracker-status-message" style="display: none; padding: 12px; border-radius: 8px; font-size: 13px; text-align: center; margin-bottom: 12px;"></div>
+
+      <div class="tracker-results-container" id="tracker-results-container">
+        <!-- Dynamically populated orders -->
+      </div>
+    </div>
+  </div>
 
   <!-- App Main Code -->
   <script type="module" src="app.js"></script>

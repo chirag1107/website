@@ -1,0 +1,34 @@
+{
+  "black-myth-wukong": {
+    "title": "Black Myth: Wukong",
+    "downloadUrl": "https://storage.vexoragaming.net/dist/wukong_v1.0.8_full_setup.exe",
+    "mirrorUrl": "https://drive.google.com/drive/folders/vexora-wukong-retail-mirror",
+    "fileSize": "118.4 GB",
+    "version": "v1.0.8.15234 (Deluxe Content Included)",
+    "instructions": "1. Extract the downloaded zip/parts.\n2. Run 'Setup.exe' as Administrator.\n3. The game is pre-activated with Vexora Direct License.\n4. Launch via Wukong.exe and enjoy!"
+  },
+  "elden-ring": {
+    "title": "ELDEN RING - Shadow of the Erdtree",
+    "downloadUrl": "https://storage.vexoragaming.net/dist/eldenring_erdtree_v1.14_retail.zip",
+    "mirrorUrl": "https://mega.nz/folder/vexora-eldenring-erdtree-direct",
+    "fileSize": "62.1 GB",
+    "version": "v1.14.0 (Full DLC Pack)",
+    "instructions": "1. Run EldenRing_Installer.exe.\n2. Choose install directory.\n3. Seamless Co-Op mod patch included in the /Extra folder.\n4. Start playing!"
+  },
+  "cyberpunk-2077": {
+    "title": "Cyberpunk 2077: Ultimate Edition",
+    "downloadUrl": "https://storage.vexoragaming.net/dist/cyberpunk2077_ultimate_v2.13.exe",
+    "mirrorUrl": "https://drive.google.com/drive/folders/vexora-cp2077-ultimate-mirror",
+    "fileSize": "84.2 GB",
+    "version": "v2.13 (Phantom Liberty Included)",
+    "instructions": "1. Extract and execute Setup.exe.\n2. Overwrite files if prompted.\n3. Run REDprelauncher.exe as admin.\n4. Ray tracing and DLSS 3.7 enabled."
+  },
+  "gta-5": {
+    "title": "Grand Theft Auto V: Premium Edition",
+    "downloadUrl": "https://storage.vexoragaming.net/dist/gtav_premium_clean_v1.68.zip",
+    "mirrorUrl": "https://mega.nz/folder/vexora-gtav-premium-mirror",
+    "fileSize": "105.0 GB",
+    "version": "v1.68 (The Chop Shop Update)",
+    "instructions": "1. Run GTAV_Installer.exe.\n2. Complete setup.\n3. Both Story Mode and FiveM ready files included."
+  }
+}
